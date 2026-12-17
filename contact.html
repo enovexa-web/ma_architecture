@@ -345,6 +345,10 @@
   .field .msg{color:#b3362b}
   .enq-info hr{background:rgba(0,0,0,.12)}
   .enq-status{color:#232323}
+  .dd-list{max-height:260px;overflow-y:auto}
+
+  /* 7-item nav: keep it on one line on mid-size screens */
+  @media(min-width:861px) and (max-width:1250px){nav ul{gap:20px}nav a{font-size:14px;letter-spacing:.12em}}
 </style>
 </head>
 <body>
@@ -368,6 +372,8 @@
         <li><a href="index.html">Home</a></li>
         <li><a href="about.html">About</a></li>
         <li><a href="service.html">Services</a></li>
+        <li><a href="product.html">Products</a></li>
+        <li><a href="industries.html">Industries</a></li>
         <li><a href="gallery.html">Gallery</a></li>
         <li><a href="contact.html" class="active">Contact</a></li>
       </ul>
@@ -411,18 +417,22 @@
 
       <div class="field dd" id="dd">
         <button type="button" class="dd-btn" id="ddBtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="ddList">
-          <span id="ddLabel">Project Type *</span>
+          <span id="ddLabel">Service Required *</span>
           <svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></svg>
         </button>
-        <ul class="dd-list" id="ddList" role="listbox" aria-label="Project type">
-          <li role="option" tabindex="-1" data-v="Residential">Residential</li>
-          <li role="option" tabindex="-1" data-v="Commercial / Office">Commercial / Office</li>
-          <li role="option" tabindex="-1" data-v="Interior">Interior</li>
-          <li role="option" tabindex="-1" data-v="Hospital">Hospital</li>
-          <li role="option" tabindex="-1" data-v="Retail / Hypermarket">Retail / Hypermarket</li>
+        <ul class="dd-list" id="ddList" role="listbox" aria-label="Service required">
+          <li role="option" tabindex="-1" data-v="3D Design &amp; CAD Layout">3D Design &amp; CAD Layout</li>
+          <li role="option" tabindex="-1" data-v="Structural, Glass &amp; Interior">Structural, Glass &amp; Interior</li>
+          <li role="option" tabindex="-1" data-v="MEP Services">MEP Services</li>
+          <li role="option" tabindex="-1" data-v="Rack Setting &amp; Installation">Rack Setting &amp; Installation</li>
+          <li role="option" tabindex="-1" data-v="Equipment Sourcing">Equipment Sourcing</li>
+          <li role="option" tabindex="-1" data-v="ERP &amp; POS">ERP &amp; POS</li>
+          <li role="option" tabindex="-1" data-v="Retail Revival">Retail Revival</li>
+          <li role="option" tabindex="-1" data-v="Business Consultation">Business Consultation</li>
+          <li role="option" tabindex="-1" data-v="Other">Other</li>
         </ul>
         <input type="hidden" id="fType" name="type">
-        <span class="msg">Please select a project type.</span>
+        <span class="msg">Please select a service.</span>
       </div>
 
       <div class="field">
@@ -461,6 +471,8 @@
         <li><a href="index.html">Home</a></li>
         <li><a href="about.html">About</a></li>
         <li><a href="service.html">Services</a></li>
+        <li><a href="product.html">Products</a></li>
+        <li><a href="industries.html">Industries</a></li>
         <li><a href="gallery.html">Gallery</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
@@ -583,7 +595,7 @@
         if(d.success){
           status.textContent='Thank you, '+f.name.value.trim().split(' ')[0]+'! '+d.message;
           form.reset();hidden.value='';
-          document.getElementById('ddLabel').textContent='Project Type *';
+          document.getElementById('ddLabel').textContent='Service Required *';
           document.getElementById('ddBtn').classList.remove('has-val');
           document.querySelectorAll('#ddList li').forEach(o=>o.classList.remove('sel'));
         }else{

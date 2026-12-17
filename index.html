@@ -630,6 +630,40 @@
     body.on-light nav a{color:#232323}
     body.on-light nav a.active,body.on-light nav a:hover,body.on-light .social-bar a:hover{color:#8a6238}
   }
+  /* ---------- WHOLE PROJECT ---------- */
+  .turnkey{background:#fff;color:#232323;padding:30px 6% 110px;position:relative}
+  .tk-inner{max-width:1600px;margin:0 auto;display:grid;grid-template-columns:1fr 1.1fr;gap:70px;align-items:center}
+  .tk-inner>*{min-width:0}
+  .turnkey h2{font-family:'Oswald',sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(30px,3.6vw,56px);letter-spacing:.08em;line-height:1.25;margin-bottom:24px}
+  .turnkey h2 span{display:block;color:#8a6238}
+  .turnkey p{font-family:'Didact Gothic','Poppins',sans-serif;font-size:clamp(16px,1.25vw,19px);line-height:1.9;color:#555;margin-bottom:32px}
+  .tk-main,.tk-links a{display:inline-block;padding:15px 30px;border:1px solid rgba(0,0,0,.22);border-radius:4px;font-size:14px;letter-spacing:.08em;transition:.3s}
+  .tk-main{text-transform:uppercase;margin-bottom:14px}
+  .tk-links{display:flex;flex-wrap:wrap;gap:14px}
+  .tk-main:hover,.tk-main:focus-visible,.tk-links a:hover,.tk-links a:focus-visible{background:#8a6238;border-color:#8a6238;color:#fff}
+  .turnkey img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:6px}
+  @media(max-width:900px){.turnkey{padding:10px 7% 80px}.tk-inner{grid-template-columns:1fr;gap:36px}.tk-links a{padding:12px 18px}}
+  .tk-links + .tk-links{margin-top:14px}
+
+  /* whole project animation */
+  .turnkey{overflow:hidden}
+  .turnkey h2,.turnkey p{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+  .turnkey p{transition-delay:.2s}
+  .turnkey img{opacity:0;transform:translateX(160px);transition:opacity 1.1s ease .15s,transform 1.2s cubic-bezier(.2,.7,.2,1) .15s}
+  .turnkey.in h2,.turnkey.in p,.turnkey.in img{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){.turnkey h2,.turnkey p,.turnkey img{opacity:1;transform:none;transition:none}}
+
+  /* 7-item nav: keep it on one line on mid-size screens */
+  @media(min-width:861px) and (max-width:1250px){nav ul{gap:20px}nav a{font-size:14px;letter-spacing:.12em}}
+
+  /* ---------- TURNKEY: IMAGE BACKGROUND ---------- */
+  .turnkey{background:linear-gradient(90deg,rgba(18,14,10,.88) 0%,rgba(18,14,10,.62) 45%,rgba(18,14,10,.25) 100%),url("whole-project-bg.png") center/cover no-repeat;background-color:#1a1510;color:#fff;padding:120px 6% 130px}
+  .tk-inner{grid-template-columns:minmax(0,640px)}
+  .turnkey h2{color:#fff}
+  .turnkey h2 span{color:#e0b98a}
+  .turnkey p{color:rgba(255,255,255,.85)}
+  .tk-main,.tk-links a{color:#fff;border-color:rgba(255,255,255,.45);background:rgba(0,0,0,.18);backdrop-filter:blur(2px)}
+  @media(max-width:900px){.turnkey{padding:80px 7% 90px;background:linear-gradient(rgba(18,14,10,.72),rgba(18,14,10,.82)),url("whole-project-bg.png") center/cover no-repeat}}
 </style>
 </head>
 <body>
@@ -662,6 +696,8 @@
         <li><a href="index.html" class="active">Home</a></li>
         <li><a href="about.html">About</a></li>
         <li><a href="service.html">Services</a></li>
+        <li><a href="product.html">Products</a></li>
+        <li><a href="industries.html">Industries</a></li>
         <li><a href="gallery.html">Gallery</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
@@ -685,23 +721,23 @@
   <div class="services-inner">
     <div class="service">
       <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6 L89 28 V72 L50 94 L11 72 V28 Z"/><path d="M14 62 L50 42 L86 62"/></svg>
-      <h3>Planning Stage</h3>
-      <p>Natus error sit voluptatem accus antium doloremque laudan.</p>
+      <h3>3D Design &amp; CAD</h3>
+      <p>Clear layouts and 3D views, so you can see your space before it is built.</p>
     </div>
     <div class="service">
       <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="38"/><path d="M12 8 L88 92"/><path d="M92 16 L64 44"/></svg>
-      <h3>Interior Design</h3>
-      <p>Natus error sit voluptatem accus antium doloremque laudan.</p>
+      <h3>Structure &amp; Interiors</h3>
+      <p>Structural, glass and interior work planned together.</p>
     </div>
     <div class="service">
       <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="36" cy="50" r="30"/><circle cx="64" cy="50" r="30"/></svg>
-      <h3>Building Stage</h3>
-      <p>Natus error sit voluptatem accus antium doloremque laudan.</p>
+      <h3>MEP &amp; Fit-Out</h3>
+      <p>Electrical, plumbing, racks and equipment arranged around your layout.</p>
     </div>
     <div class="service">
       <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6 L94 90 H6 Z"/><path d="M50 6 V58"/><path d="M50 58 L14 84"/><path d="M50 58 L88 84"/></svg>
-      <h3>Pro Support</h3>
-      <p>Natus error sit voluptatem accus antium doloremque laudan.</p>
+      <h3>Business Support</h3>
+      <p>ERP and POS, retail revival and consultation for your business.</p>
     </div>
   </div>
 </section>
@@ -718,6 +754,33 @@
     <div class="about-media reveal-right">
       <div class="photo"><img decoding="async" src="about.jpg" alt="Interior design by M.A Architecture &amp; Interiors"></div>
       <div class="about-caption">M.A Architecture</div>
+    </div>
+  </div>
+</section>
+
+<!-- WHOLE PROJECT -->
+<section class="turnkey" id="turnkey">
+  <div class="tk-inner">
+    <div>
+      <h2>One Team for Your <span>Whole Project</span></h2>
+      <p>One point of contact, from the first site visit to the finished space. We plan the layout, design the interiors and support the construction, so your ideas stay connected from drawing to handover.</p>
+      <a class="tk-main" href="turnkey.html">How a turnkey project works</a>
+      <div class="tk-links">
+        <a href="service.html#3d-design">3D Design &amp; CAD Layout</a>
+        <a href="service.html#structural-interior">Structural, Glass &amp; Interior</a>
+      </div>
+      <div class="tk-links">
+        <a href="service.html#mep-services">MEP Services</a>
+        <a href="service.html#rack-installation">Rack Setting &amp; Installation</a>
+      </div>
+      <div class="tk-links">
+        <a href="service.html#equipment-sourcing">Equipment Sourcing</a>
+        <a href="service.html#erp-pos">ERP &amp; POS</a>
+        <a href="service.html#retail-revival">Retail Revival</a>
+      </div>
+      <div class="tk-links">
+        <a href="service.html#business-consultation">Business Consultation</a>
+      </div>
     </div>
   </div>
 </section>
@@ -890,6 +953,8 @@
         <li><a href="index.html">Home</a></li>
         <li><a href="about.html">About</a></li>
         <li><a href="service.html">Services</a></li>
+        <li><a href="product.html">Products</a></li>
+        <li><a href="industries.html">Industries</a></li>
         <li><a href="gallery.html">Gallery</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
@@ -1168,6 +1233,15 @@
   window.addEventListener('scroll', sync, {passive:true});
   window.addEventListener('resize', sync);
   sync();
+})();
+</script>
+<script>
+(function(){
+  const el = document.getElementById('turnkey');
+  if (!('IntersectionObserver' in window)) return el.classList.add('in');
+  new IntersectionObserver((entries, obs) => {
+    if (entries.some(e => e.isIntersecting)) { el.classList.add('in'); obs.disconnect(); }
+  }, {threshold:.2}).observe(el);
 })();
 </script>
 </body>
