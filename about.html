@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<meta name="theme-color" content="#1b1b1b">
+<meta name="theme-color" content="#ffffff">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200;300;400&family=Poppins:wght@300;400;600&family=Didact+Gothic&family=Syne:wght@600;700&display=swap" rel="stylesheet">
@@ -1025,6 +1025,62 @@
   @media(prefers-reduced-motion:reduce){
     .mf .c-r,.mf-btn,.mf-btn::before,.mf-btn svg{transition:none;opacity:1;transform:none}
   }
+  /* ---------- WHITE THEME ---------- */
+  html,body{background:#fff}
+  .services,.about,.projects,.why,.testimonials .t-card,.cta{--accent:#8a6238;color:#232323;background-color:#fff}
+  .services::before,.about::before,.projects::before{filter:invert(1)}
+  .service h3,.group-title{color:#232323}
+  .service p,.about-text p,.cta p,.point p,.t-slide blockquote,.t-person small{color:#555}
+  .service:hover svg{stroke:#232323}
+  .service:hover p{color:#232323}
+  .about-media::before,.point,.point:first-child,.t-card h2{border-color:rgba(0,0,0,.12)}
+  .group-title::after{background:rgba(0,0,0,.14)}
+  .about-caption{background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+  .card{background:#eee;color:#fff}
+  .card-info small{color:#e2bd96}
+  .slider-controls button,.t-arrow{color:#232323;border-color:rgba(0,0,0,.35)}
+  .slider-controls button:hover,.t-arrow:hover,.t-arrow:focus-visible,.cta .cta-btn{color:#fff}
+  .cta .cta-btn:hover{color:var(--accent)}
+  .t-dots button{border-color:rgba(0,0,0,.35)}
+  .why-hero{background-color:#fff}
+  .why-hero::before{background:rgba(255,255,255,.93)}
+  .why-strip{background:linear-gradient(0deg,#f1f1f1,rgba(255,255,255,0))}
+  .testimonials .t-card{box-shadow:0 18px 50px rgba(0,0,0,.14)}
+  .t-avatar{background:#f5f5f5}
+  .t-quote{fill:#f0f0f0}
+
+  /* dark menu text over white sections, no background */
+  body.on-light .social-bar a{color:#232323}
+  body.on-light .burger:not(.open) span{background:#232323}
+  @media(min-width:861px){
+    body.on-light nav a{color:#232323}
+    body.on-light nav a.active,body.on-light nav a:hover,body.on-light .social-bar a:hover{color:#8a6238}
+  }
+  /* other pages */
+  .purpose,.approach,.work,.delivery,.budget,.mf,.enq,.svc,.svc.alt,.cta{--accent:#8a6238;color:#232323;background-color:#fff}
+  .svc.alt{background-color:#f7f7f7}
+  .approach::before,.delivery::before,.mf::before,.enq::before{filter:invert(1)}
+  .p-lead,.a-lead,.w-lead,.dl-lead,.b-lead,.a-list li,.w-card li,.w-custom small,.dl-steps p,.b-list li,.mf p,.p-sectors p,.p-loc,.about-below p,.svc-intro,.svc-txt small,.cta-lead,.cta-sub,.enq-info a,.enq-info p{color:#555}
+  .p-lead strong,.p-sectors h3,.a-list li:hover,.svc h2,.svc-txt,.cta h2{color:#232323}
+  .p-sectors,.p-sectors li,.a-list,.a-list li,.w-card,.w-custom,.b-list li,.svc-list li,.mf{border-color:rgba(0,0,0,.12)}
+  .a-plan,.w-second,.dl-desk,.dl-model{border-color:#fff}
+  .dl-line{background:rgba(0,0,0,.15)}
+  .dl-num{background:#fff;border-color:rgba(0,0,0,.25);color:#555}
+  .budget::before,.cta::before{background:rgba(255,255,255,.93)}
+  .mf-btn::before{background:#fff}
+  .p-badge,.a-tag,.dl-tag,.b-tag,.svc-badge,.mf-btn,.enq-submit,.svc .btn:hover,.cta .btn:hover,.svc-list li:hover .svc-ico,.dl-steps li:hover .dl-num{color:#fff}
+  .mf-btn:hover,.mf-btn:focus-visible,.enq-submit:hover{color:var(--accent)}
+  .svc::before{color:rgba(0,0,0,.04)}
+  .svc-media .img{background:#eee}
+  .svc-list li::after{color:rgba(0,0,0,.2)}
+  .field input,.field textarea,.dd-btn,.dd-list{background:#f5f5f5;color:#232323}
+  .field input:focus,.field textarea:focus,.dd-btn:focus-visible,.dd.open .dd-btn{background:#fff}
+  .field input::placeholder,.field textarea::placeholder{color:#666}
+  .dd-btn,.dd-list li{color:#555}
+  .dd-btn.has-val{color:#232323}
+  .field .msg{color:#b3362b}
+  .enq-info hr{background:rgba(0,0,0,.12)}
+  .enq-status{color:#232323}
 </style>
 </head>
 <body>
@@ -1427,6 +1483,18 @@
   nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
     burger.classList.remove('open'); nav.classList.remove('open');
   }));
+})();
+</script>
+<script>
+(function(){
+  const dark = [...document.querySelectorAll('.hero, .testimonials, .footer')];
+  const sync = () => {
+    const over = dark.some(el => { const r = el.getBoundingClientRect(); return r.top <= 60 && r.bottom > 60; });
+    document.body.classList.toggle('on-light', !over);
+  };
+  window.addEventListener('scroll', sync, {passive:true});
+  window.addEventListener('resize', sync);
+  sync();
 })();
 </script>
 </body>
