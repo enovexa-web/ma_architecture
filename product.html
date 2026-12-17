@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Products | M.A Architecture & Interiors</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200;300;400&family=Poppins:wght@300;400;600&family=Didact+Gothic&family=Syne:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --accent:#c9a27a;
+    --ink:#fff;
+    --dark:#232323;
+    --interval:5s;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  html,body{height:100%;background:#111;font-family:'Poppins',sans-serif;color:var(--ink)}
+  a{color:inherit;text-decoration:none}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;height:100vh;min-height:620px;overflow:hidden;background:#1b1b1b}
+
+  .slide{
+    position:absolute;inset:0;opacity:1;
+    transition:opacity 1.4s ease-in-out;
+    background:linear-gradient(180deg,#7d8186 0%,#5a5e63 55%,#2f3236 100%); /* sky behind the cut-out image */
+    overflow:hidden;
+  }
+  .slide.active{opacity:1;z-index:1}
+  .slide .bg{
+    position:absolute;inset:0;
+    background-size:cover;background-position:center bottom;
+    transform:scale(1);
+    will-change:transform;
+  }
+  /* .leaving keeps the zoom running while the old slide fades out (no snap-back) */
+  .slide.active .bg.zoom-in,  .slide.leaving .bg.zoom-in {animation:zoomIn  12s ease-out forwards}
+  .slide.active .bg.zoom-out, .slide.leaving .bg.zoom-out{animation:zoomOut 7.5s linear forwards}
+  .slide.leaving{z-index:0;opacity:0}
+  @keyframes zoomIn {from{transform:scale(1)}   to{transform:scale(1.18)}}
+  @keyframes zoomOut{from{transform:scale(1.15)}to{transform:scale(1)}}
+
+  /* dark overlay like the reference */
+  .hero::before{
+    content:"";position:absolute;inset:0;z-index:2;
+    background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.35) 45%,rgba(0,0,0,.6) 100%);
+    pointer-events:none;
+  }
+
+  /* corner frame lines */
+  .frame{position:absolute;z-index:4;width:104px;height:104px;pointer-events:none;border:1px solid rgba(255,255,255,.35)}
+  .frame.tr{top:50px;right:56px;border-left:0;border-bottom:0}
+  .frame.br{bottom:78px;right:56px;border-left:0;border-top:0}
+
+  /* ---------- HEADER ---------- */
+  header{position:fixed;top:0;left:0;right:0;z-index:100;height:130px;display:flex;align-items:flex-start;}
+  .logo-block{
+    background:transparent;width:230px;height:130px;
+    display:flex;align-items:center;justify-content:center;padding:14px 20px;
+  }
+  .logo-block img{width:100%;height:auto;display:block;filter:drop-shadow(0 2px 6px rgba(0,0,0,.45))}
+
+  nav{flex:1;display:flex;justify-content:flex-end;padding:50px 5% 0 0}
+  nav ul{display:flex;gap:48px;list-style:none}
+  nav a{
+    font-family:'Oswald',sans-serif;font-weight:300;font-size:17px;
+    letter-spacing:.2em;text-transform:uppercase;padding:6px 0;
+    position:relative;transition:color .3s;
+  }
+  nav a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--accent);transition:width .3s}
+  nav a:hover,nav a.active{color:var(--accent)}
+  nav a:hover::after,nav a.active::after{width:100%}
+
+  .burger{display:none;background:none;border:0;cursor:pointer;margin:50px 28px 0 auto;width:30px;height:20px;position:relative}
+  .burger span{position:absolute;left:0;width:100%;height:2px;background:#fff;transition:.3s}
+  .burger span:nth-child(1){top:0}.burger span:nth-child(2){top:9px}.burger span:nth-child(3){top:18px}
+  .burger.open span:nth-child(1){top:9px;transform:rotate(45deg)}
+  .burger.open span:nth-child(2){opacity:0}
+  .burger.open span:nth-child(3){top:9px;transform:rotate(-45deg)}
+
+  /* ---------- HERO TEXT ---------- */
+  .hero-content{
+    position:absolute;z-index:5;right:6%;top:50%;transform:translateY(-52%);
+    width:min(62%,900px);text-align:right;
+  }
+  .hero-content h1{
+    font-family:'Oswald',sans-serif;font-weight:300;
+    font-size:clamp(34px,5.6vw,86px);line-height:1.25;
+    letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.88);
+    margin-right:-.3em; /* offset trailing letter-spacing */
+  }
+  .hero-content p{
+    margin-top:28px;font-weight:300;font-size:clamp(14px,1.2vw,17px);line-height:1.9;
+    color:rgba(255,255,255,.75);max-width:520px;margin-left:auto;
+  }
+  .hero-content .btn{
+    display:inline-block;margin-top:34px;padding:14px 36px;
+    font-family:'Oswald',sans-serif;font-weight:300;letter-spacing:.25em;text-transform:uppercase;font-size:14px;
+    border:1px solid var(--accent);color:var(--accent);transition:.3s;
+  }
+  .hero-content .btn:hover{background:var(--accent);color:#111}
+
+  /* animate text on slide change */
+  .hero-content.swap h1,.hero-content.swap p{animation:fadeUp 1s ease both}
+  .hero-content.swap p{animation-delay:.15s}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+
+  /* ---------- CONTROLS ---------- */
+
+  .dots{position:absolute;z-index:6;left:50%;bottom:40px;transform:translateX(-50%);display:flex;gap:12px}
+  .dots button{width:34px;height:2px;border:0;background:rgba(255,255,255,.35);cursor:pointer;position:relative;overflow:hidden}
+  .dots button::after{content:"";position:absolute;inset:0;background:var(--accent);transform:scaleX(0);transform-origin:left}
+  .dots button.active::after{animation:fill var(--interval) linear forwards}
+  @keyframes fill{to{transform:scaleX(1)}}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media(max-width:1100px){
+    nav ul{gap:28px}nav a{font-size:15px}
+  }
+  @media(max-width:860px){
+    header{height:100px}
+    .logo-block{width:140px;height:100px;padding:10px 12px}
+    nav{position:fixed;inset:0;background:rgba(20,20,20,.96);padding:0;align-items:center;justify-content:center;
+        opacity:0;pointer-events:none;transition:opacity .35s}
+    nav.open{opacity:1;pointer-events:auto}
+    nav ul{flex-direction:column;align-items:center;gap:30px}
+    nav a{font-size:22px}
+    .burger{display:block;position:relative;z-index:20;margin-top:40px}
+    .hero-content{right:5%;left:5%;width:auto;text-align:left;top:56%}
+    .hero-content p{margin-left:0}
+    .hero-content h1{letter-spacing:.18em;margin-right:0}
+    .frame{display:none}
+  }
+
+
+  /* ---------- FOOTER ---------- */
+  .footer{position:relative;background:#1e1e1e;color:rgba(255,255,255,.7);padding:100px 6% 0;overflow:hidden}
+  .footer::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:
+      linear-gradient(rgba(255,255,255,.04),rgba(255,255,255,.04)) 5% 0/1px 100% no-repeat,
+      linear-gradient(rgba(255,255,255,.04),rgba(255,255,255,.04)) 35% 0/1px 100% no-repeat,
+      linear-gradient(rgba(255,255,255,.04),rgba(255,255,255,.04)) 64% 0/1px 100% no-repeat,
+      linear-gradient(rgba(255,255,255,.04),rgba(255,255,255,.04)) 94% 0/1px 100% no-repeat;
+  }
+  .footer-top{position:relative;z-index:1;max-width:1500px;margin:0 auto;display:grid;grid-template-columns:1.4fr .8fr 1.2fr;gap:80px;padding-bottom:50px}
+  .footer .f-logo{display:block;width:210px;margin-bottom:26px}
+  .footer .f-logo img{width:100%;height:auto;display:block}
+  .footer .f-about{font-family:'Didact Gothic','Poppins',sans-serif;font-size:16px;line-height:1.9;max-width:380px}
+  .footer h4{
+    font-family:'Oswald',sans-serif;font-weight:300;text-transform:uppercase;letter-spacing:.25em;
+    font-size:18px;color:#fff;margin-bottom:28px;position:relative;padding-bottom:16px;
+  }
+  .footer h4::after{content:"";position:absolute;left:0;bottom:0;width:40px;height:1px;background:var(--accent)}
+  .footer ul{list-style:none}
+  .footer li{margin-bottom:14px}
+  .footer li a,.footer .f-contact a{
+    font-family:'Didact Gothic','Poppins',sans-serif;font-size:16px;transition:color .3s,padding .3s;
+  }
+  .footer li a:hover{color:var(--accent);padding-left:6px}
+  .f-contact p{font-family:'Didact Gothic','Poppins',sans-serif;font-size:16px;line-height:1.8;margin-bottom:18px}
+  .f-contact small{display:block;font-family:'Oswald',sans-serif;font-weight:300;letter-spacing:.25em;text-transform:uppercase;font-size:12px;color:var(--accent);margin-bottom:4px}
+  .f-contact .f-phone{font-family:'Oswald',sans-serif;font-weight:300;font-size:26px;letter-spacing:.12em;color:#fff;transition:color .3s}
+  .f-contact .f-phone:hover,.f-contact .f-email:hover{color:var(--accent)}
+  .f-contact .f-email{font-size:18px;color:#fff;word-break:break-all;transition:color .3s}
+  .footer-bottom{
+    position:relative;z-index:1;max-width:1500px;margin:0 auto;border-top:1px solid rgba(255,255,255,.1);
+    padding:30px 0;display:flex;align-items:center;justify-content:space-between;gap:20px;
+    font-family:'Didact Gothic','Poppins',sans-serif;font-size:15px;
+  }
+  .to-top{
+    width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.45);color:#fff;flex:0 0 auto;
+    display:flex;align-items:center;justify-content:center;transition:.3s;
+  }
+  .to-top:hover{background:var(--accent);border-color:var(--accent);color:#111;transform:translateY(-4px)}
+  .to-top svg{width:16px;height:16px}
+
+  /* big faint scrolling text in the footer background */
+  .footer-marquee{
+    --fs:clamp(90px,15vw,270px);
+    position:relative;margin:0 -6%;overflow:hidden;height:calc(var(--fs) * 1.05);
+    pointer-events:none;user-select:none;
+  }
+  .marquee-track{display:flex;width:max-content;animation:marquee 28s linear infinite}
+  .marquee-group{display:flex;flex:0 0 auto}
+  .marquee-group span{
+    font-family:'Poppins',sans-serif;font-weight:600;font-size:var(--fs);line-height:1.05;letter-spacing:-.02em;
+    white-space:pre;color:rgba(255,255,255,.05);
+  }
+  @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  @media(prefers-reduced-motion:reduce){.marquee-track{animation:none}}
+  @media(max-width:1000px){
+    .footer-top{grid-template-columns:1fr 1fr;gap:50px}
+  }
+  @media(max-width:600px){
+    .footer{padding-top:70px}
+    .footer-top{grid-template-columns:1fr;gap:40px;padding-bottom:50px}
+    .footer-bottom{flex-direction:column;align-items:flex-start}
+  }
+
+  /* ---------- SOCIAL ICONS (above nav) ---------- */
+  .social-bar{
+    position:fixed;top:16px;right:5%;z-index:101;
+    display:flex;flex-direction:row;gap:18px;align-items:center;
+  }
+  .social-bar a{display:flex;color:#fff;transition:color .3s}
+  .social-bar a svg{width:18px;height:18px;fill:currentColor}
+  .social-bar a:hover,.social-bar a:focus-visible{color:var(--accent)}
+  @media(max-width:860px){
+    .social-bar{top:10px;right:28px;gap:14px}
+    .social-bar a svg{width:16px;height:16px}
+  }
+
+
+  /* ---------- REVEAL ---------- */
+  .reveal-up{opacity:0;transform:translateY(50px);transition:opacity 1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}
+  .reveal-up.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){.reveal-up{transition:none;opacity:1;transform:none}}
+
+  /* ---------- WHITE THEME ---------- */
+  html,body{background:#fff}
+  .services,.about,.projects,.why,.testimonials .t-card,.cta{--accent:#8a6238;color:#232323;background-color:#fff}
+  .services::before,.about::before,.projects::before{filter:invert(1)}
+  .service h3,.group-title{color:#232323}
+  .service p,.about-text p,.cta p,.point p,.t-slide blockquote,.t-person small{color:#555}
+  .service:hover svg{stroke:#232323}
+  .service:hover p{color:#232323}
+  .about-media::before,.point,.point:first-child,.t-card h2{border-color:rgba(0,0,0,.12)}
+  .group-title::after{background:rgba(0,0,0,.14)}
+  .about-caption{background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+  .card{background:#eee;color:#fff}
+  .card-info small{color:#e2bd96}
+  .slider-controls button,.t-arrow{color:#232323;border-color:rgba(0,0,0,.35)}
+  .slider-controls button:hover,.t-arrow:hover,.t-arrow:focus-visible,.cta .cta-btn{color:#fff}
+  .cta .cta-btn:hover{color:var(--accent)}
+  .t-dots button{border-color:rgba(0,0,0,.35)}
+  .why-hero{background-color:#fff}
+  .why-hero::before{background:rgba(255,255,255,.93)}
+  .why-strip{background:linear-gradient(0deg,#f1f1f1,rgba(255,255,255,0))}
+  .testimonials .t-card{box-shadow:0 18px 50px rgba(0,0,0,.14)}
+  .t-avatar{background:#f5f5f5}
+  .t-quote{fill:#f0f0f0}
+
+  /* dark menu text over white sections, no background */
+  body.on-light .social-bar a{color:#232323}
+  body.on-light .burger:not(.open) span{background:#232323}
+  @media(min-width:861px){
+    body.on-light nav a{color:#232323}
+    body.on-light nav a.active,body.on-light nav a:hover,body.on-light .social-bar a:hover{color:#8a6238}
+  }
+  /* other pages */
+  .purpose,.approach,.work,.delivery,.budget,.mf,.enq,.svc,.svc.alt,.cta{--accent:#8a6238;color:#232323;background-color:#fff}
+  .svc.alt{background-color:#f7f7f7}
+  .approach::before,.delivery::before,.mf::before,.enq::before{filter:invert(1)}
+  .p-lead,.a-lead,.w-lead,.dl-lead,.b-lead,.a-list li,.w-card li,.w-custom small,.dl-steps p,.b-list li,.mf p,.p-sectors p,.p-loc,.about-below p,.svc-intro,.svc-txt small,.cta-lead,.cta-sub,.enq-info a,.enq-info p{color:#555}
+  .p-lead strong,.p-sectors h3,.a-list li:hover,.svc h2,.svc-txt,.cta h2{color:#232323}
+  .p-sectors,.p-sectors li,.a-list,.a-list li,.w-card,.w-custom,.b-list li,.svc-list li,.mf{border-color:rgba(0,0,0,.12)}
+  .a-plan,.w-second,.dl-desk,.dl-model{border-color:#fff}
+  .dl-line{background:rgba(0,0,0,.15)}
+  .dl-num{background:#fff;border-color:rgba(0,0,0,.25);color:#555}
+  .budget::before,.cta::before{background:rgba(255,255,255,.93)}
+  .mf-btn::before{background:#fff}
+  .p-badge,.a-tag,.dl-tag,.b-tag,.svc-badge,.mf-btn,.enq-submit,.svc .btn:hover,.cta .btn:hover,.svc-list li:hover .svc-ico,.dl-steps li:hover .dl-num{color:#fff}
+  .mf-btn:hover,.mf-btn:focus-visible,.enq-submit:hover{color:var(--accent)}
+  .svc::before{color:rgba(0,0,0,.04)}
+  .svc-media .img{background:#eee}
+  .svc-list li::after{color:rgba(0,0,0,.2)}
+  .field input,.field textarea,.dd-btn,.dd-list{background:#f5f5f5;color:#232323}
+  .field input:focus,.field textarea:focus,.dd-btn:focus-visible,.dd.open .dd-btn{background:#fff}
+  .field input::placeholder,.field textarea::placeholder{color:#666}
+  .dd-btn,.dd-list li{color:#555}
+  .dd-btn.has-val{color:#232323}
+  .field .msg{color:#b3362b}
+  .enq-info hr{background:rgba(0,0,0,.12)}
+  .enq-status{color:#232323}
+
+  /* ---------- PRODUCT PAGE HERO ---------- */
+  .slide::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.3) 20%,rgba(0,0,0,.78) 70%),linear-gradient(180deg,rgba(0,0,0,.55),transparent 30%)}
+  .hero-content h1{font-size:clamp(30px,4.2vw,64px);letter-spacing:.16em;margin-right:0}
+  .hero-content p{color:#fff}
+  @media(max-width:860px){.slide::after{background:rgba(0,0,0,.62)}}
+
+  /* ---------- CATALOG ---------- */
+  .catalog{background:#fff;color:#232323;padding:70px 3% 90px}
+  .tabs{display:flex;flex-wrap:nowrap;justify-content:center;gap:10px;margin:0 auto 46px;max-width:1760px;overflow-x:auto;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs button{font:inherit;font-size:12px;letter-spacing:.08em;white-space:nowrap;flex:0 0 auto;text-transform:uppercase;padding:15px 18px;background:#fff;color:#666;border:1px solid #ddd;cursor:pointer;transition:.3s}
+  .tabs button:hover{border-color:#8a6238;color:#8a6238}
+  .tabs button.on{background:#111;border-color:#111;color:#fff}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;max-width:1760px;margin:0 auto}
+  .p-card{position:relative;border-radius:6px;overflow:hidden;background:#222;outline:none;transition:box-shadow .4s,transform .4s}
+  .p-card[hidden]{display:none}
+  .p-card:hover,.p-card:focus-within{transform:translateY(-4px);box-shadow:0 18px 44px rgba(0,0,0,.22)}
+  .p-img{position:relative;aspect-ratio:4/3.4;background:linear-gradient(135deg,#8a8f94,#3a3d40);overflow:hidden}
+  .p-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+  .p-card:hover .p-img img,.p-card:focus-within .p-img img{transform:scale(1.07)}
+  /* title + details block that slides up */
+  .p-over{position:absolute;left:0;right:0;bottom:0;padding:80px 28px 26px;color:#fff;
+    background:linear-gradient(transparent,rgba(0,0,0,.82) 55%);transition:background .5s}
+  .p-card:hover .p-over,.p-card:focus-within .p-over{background:linear-gradient(transparent,rgba(12,12,12,.94) 28%)}
+  .p-over h3{font-size:20px;font-weight:600;letter-spacing:.1em;line-height:1.5;text-transform:uppercase}
+  .p-detail{max-height:0;opacity:0;overflow:hidden;transition:max-height .6s cubic-bezier(.2,.7,.2,1),opacity .5s,margin .5s}
+  .p-card:hover .p-detail,.p-card:focus-within .p-detail{max-height:260px;opacity:1;margin-top:14px}
+  .p-detail p{font-size:14px;line-height:1.7;color:rgba(255,255,255,.85);font-weight:300}
+  .p-detail ul{list-style:none;margin:12px 0 16px}
+  .p-detail li{position:relative;padding-left:18px;font-size:13px;line-height:1.9;color:rgba(255,255,255,.75);font-weight:300}
+  .p-detail li::before{content:"";position:absolute;left:0;top:.8em;width:8px;height:1px;background:#c9a27a}
+  .p-more{display:inline-block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#c9a27a;border-bottom:1px solid #c9a27a;padding-bottom:3px;transition:color .3s,border-color .3s}
+  .p-more:hover{color:#fff;border-color:#fff}
+  @keyframes cardUp{from{opacity:0;transform:translateY(46px)}to{opacity:1;transform:none}}
+  .p-card.pre{opacity:0}
+  .p-card.fade-up{animation:cardUp .8s cubic-bezier(.2,.7,.2,1) backwards}
+  @media(prefers-reduced-motion:reduce){.p-card.pre{opacity:1}.p-card.fade-up{animation:none}}
+  @media(max-width:1100px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:600px){.grid{grid-template-columns:1fr;gap:22px}.p-over{padding:70px 20px 20px}}
+  /* touch screens have no hover: show details */
+  @media(hover:none){.p-detail{max-height:260px;opacity:1;margin-top:12px}.p-over{padding-top:110px}.p-img{aspect-ratio:4/4}}
+
+  /* 7-item nav: keep it on one line on mid-size screens */
+  @media(min-width:861px) and (max-width:1250px){nav ul{gap:20px}nav a{font-size:14px;letter-spacing:.12em}}
+  /* ---------- SIDE HEADING ---------- */
+  .side-head{max-width:1760px;margin:0 auto 28px;font-family:'Oswald',sans-serif;font-weight:300;font-size:clamp(24px,3vw,40px);line-height:1.3;letter-spacing:.16em;text-transform:uppercase;color:#232323;border-left:3px solid #8a6238;padding-left:16px}
+
+  /* ---------- MOBILE FILTER BUTTONS ---------- */
+  @media(max-width:860px){
+    .catalog{padding:44px 16px 60px}
+    .side-head{margin-bottom:22px;padding-left:12px}
+    .tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:28px;overflow:visible}
+    .tabs button{white-space:normal;min-width:0;min-height:52px;padding:10px 8px;font-size:11px;line-height:1.5;border-radius:4px}
+    .tabs button:first-child{grid-column:1/-1}
+  }
+</style>
+</head>
+<body>
+
+<section class="hero" id="home">
+
+  <!-- Hero image (single, slow zoom-in) -->
+  <div class="slide active">
+    <div class="bg zoom-in" style="background-image:url('product-hero.jpg');background-position:center"></div>
+  </div>
+
+  <div class="frame br"></div>
+
+  <!-- Header / Nav -->
+  <header>
+    <a href="index.html" class="logo-block" aria-label="M.A Architecture & Interiors">
+      <img src="logo.png" alt="M.A Architecture & Interiors logo">
+    </a>
+    <nav id="nav">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="service.html">Services</a></li>
+        <li><a href="product.html" class="active">Products</a></li>
+        <li><a href="industries.html">Industries</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </header>
+
+  <!-- Hero text -->
+  <div class="hero-content swap" id="heroText">
+    <h1>Complete Product Catalog</h1>
+    <p>Heavy-duty supermarket display gondolas, industrial warehouse pallet racks, commercial food machinery, and smart retail billing accessories.</p>
+  </div>
+
+</section>
+
+<section class="catalog">
+  <h2 class="side-head">Our Products</h2>
+  <div class="tabs" role="group" aria-label="Product categories">
+    <button class="on" aria-pressed="true" data-f="all">All Products</button>
+    <button aria-pressed="false" data-f="retail">Supermarket &amp; Retail Displays</button>
+    <button aria-pressed="false" data-f="warehouse">Industrial Warehousing</button>
+    <button aria-pressed="false" data-f="kitchen">Commercial Kitchen &amp; Machinery</button>
+    <button aria-pressed="false" data-f="checkout">Retail Accessories &amp; Checkout</button>
+  </div>
+  <div class="grid">
+    <article class="p-card" tabindex="0" data-c="retail">
+      <div class="p-img"><img src="pro1.png" alt="Supermarket Gondola &amp; Wall Racks" loading="lazy"><div class="p-over"><h3>Supermarket Gondola &amp; Wall Racks</h3><div class="p-detail"><p>Heavy-duty steel gondola shelving for supermarkets and grocery stores.</p><ul><li>Single &amp; double-sided units</li><li>Adjustable shelves &amp; hooks</li><li>Powder-coated finish</li></ul><a class="p-more" href="contact.html">Enquire now &#8594;</a></div></div></div>
+    </article>
+    <article class="p-card" tabindex="0" data-c="retail">
+      <div class="p-img"><img src="pro2.png" alt="Fruits &amp; Vegetable Display Racks" loading="lazy"><div class="p-over"><h3>Fruits &amp; Vegetable Display Racks</h3><div class="p-detail"><p>Open, tiered racks that keep fresh produce visible and easy to pick.</p><ul><li>Slanted &amp; stepped layouts</li><li>Rust-resistant frame</li><li>Wood or metal crates</li></ul><a class="p-more" href="contact.html">Enquire now &#8594;</a></div></div></div>
+    </article>
+    <article class="p-card" tabindex="0" data-c="retail">
+      <div class="p-img"><img src="pro3.png" alt="Dry Fruits &amp; Nut Dispensers" loading="lazy"><div class="p-over"><h3>Dry Fruits &amp; Nut Dispensers</h3><div class="p-detail"><p>Clean, hygienic bulk dispensers for nuts, dry fruits and spices.</p><ul><li>Gravity-fed bins</li><li>Food-grade, easy to clean</li><li>Counter or wall mount</li></ul><a class="p-more" href="contact.html">Enquire now &#8594;</a></div></div></div>
+    </article>
+    <article class="p-card" tabindex="0" data-c="retail">
+      <div class="p-img"><img src="pro4.png" alt="Textile, Garment &amp; Footwear Racks" loading="lazy"><div class="p-over"><h3>Textile, Garment &amp; Footwear Racks</h3><div class="p-detail"><p>Display racks built for apparel and shoe stores of any size.</p><ul><li>Hanging rails &amp; wall bars</li><li>Shoe shelves &amp; shelving</li><li>Custom heights</li></ul><a class="p-more" href="contact.html">Enquire now &#8594;</a></div></div></div>
+    </article>
+    <article class="p-card" tabindex="0" data-c="retail">
+      <div class="p-img"><img src="pro5.png" alt="Hospital &amp; Clinic Shelving" loading="lazy"><div class="p-over"><h3>Hospital &amp; Clinic Shelving</h3><div class="p-detail"><p>Sturdy, easy-to-sanitise shelving for medical stores and clinics.</p><ul><li>Smooth, safe edges</li><li>Stainless or coated steel</li><li>Modular sizes</li></ul><a class="p-more" href="contact.html">Enquire now &#8594;</a></div></div></div>
+    </article>
+    <article class="p-card" tabindex="0" data-c="retail">
+      <div class="p-img"><img src="pro6.png" alt="Bookstore &amp; Stationery Racks" loading="lazy"><div class="p-over"><h3>Bookstore &amp; Stationery Racks</h3><div class="p-detail"><p>Neat display units for books, stationery and gift items.</p><ul><li>Angled book shelves</li><li>Wall &amp; island units</li><li>Label holders</li></ul><a class="p-more" href="contact.html">Enquire now &#8594;</a></div></div></div>
+    </article>
+    <article class="p-card" tabindex="0" data-c="warehouse">
+      <div class="p-img"><img src="selective-double-deep-racks.jpg" data-fallback="https://images.pexels.com/photos/4483610/pexels-photo-4483610.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Selective &amp; Double-Deep Racks" loading="lazy"><div class="p-over"><h3>Selective &amp; Double-Deep Racks</h3><div class="p-detail"><p>Pallet racking for high-volume storage and quick access.</p><ul><li>Heavy load capacity</li><li>Adjustable beam levels</li><li>Space-saving double-deep</li></ul><a class="p-more" href="contact.html">Enquire now &#8594;</a></div></div></div>
+    </article>
+    <article class="p-card" tabindex="0" data-c="warehouse">
+      <div class="p-img"><img src="slotted-angle-boltless-steel-racks.jpg" data-fallback="https://images.pexels.com/photos/4487364/pexels-photo-4487364.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Slotted Angle &amp; Boltless Steel Racks" loading="lazy"><div class="p-over"><h3>Slotted Angle &amp; Boltless Steel Racks</h3><div class="p-detail"><p>Flexible, easy-to-assemble steel racks for stores and godowns.</p><ul><li>No-bolt quick assembly</li><li>Multiple shelf levels</li><li>Light to medium duty</li></ul><a class="p-more" href="contact.html">Enquire now &#8594;</a></div></div></div>
+    </article>
+    <article class="p-card" tabindex="0" data-c="warehouse">
+      <div class="p-img"><img src="pro9.png" alt="Cold Storage &amp; Freezer Racking" loading="lazy"><div class="p-over"><h3>Cold Storage &amp; Freezer Racking</h3><div class="p-detail"><p>Corrosion-resistant racking built for low-temperature rooms.</p><ul><li>Galvanised / epoxy finish</li><li>Withstands sub-zero use</li><li>Custom bay sizes</li></ul><a class="p-more" href="contact.html">Enquire now &#8594;</a></div></div></div>
+    </article>
+    <article class="p-card" tabindex="0" data-c="warehouse">
+      <div class="p-img"><img src="selective-warehouse-racking.jpg" data-fallback="https://images.pexels.com/photos/4483608/pexels-photo-4483608.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Selective Warehouse Racking" loading="lazy"><div class="p-over"><h3>Selective Warehouse Racking</h3><div class="p-detail"><p>Direct access to every pallet for fast stock handling.</p><ul><li>Forklift-friendly layout</li><li>Strong upright frames</li><li>Easy to expand</li></ul><a class="p-more" href="contact.html">Enquire now &#8594;</a></div></div></div>
+    </article>
+    <article class="p-card" tabindex="0" data-c="warehouse">
+      <div class="p-img"><img src="heavy-duty-storage-rack.jpg" data-fallback="https://images.pexels.com/photos/8377802/pexels-photo-8377802.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Heavy Duty Storage Rack" loading="lazy"><div class="p-over"><h3>Heavy Duty Storage Rack</h3><div class="p-detail"><p>Industrial racks for bulky goods, parts and heavy inventory.</p><ul><li>High load rating</li><li>Reinforced steel beams</li><li>Long-lasting coating</li></ul><a class="p-more" href="contact.html">Enquire now &#8594;</a></div></div></div>
+    </article>
+    <article class="p-card" tabindex="0" data-c="kitchen">
+      <div class="p-img"><img src="pro12.png" alt="Arabian Food Machinery" loading="lazy"><div class="p-over"><h3>Arabian Food Machinery</h3><div class="p-detail"><p>Commercial machines for shawarma, grill and Arabian kitchens.</p><ul><li>Stainless steel build</li><li>Gas / electric models</li><li>Built for daily heavy use</li></ul><a class="p-more" href="contact.html">Enquire now &#8594;</a></div></div></div>
+    </article>
+    <article class="p-card" tabindex="0" data-c="kitchen">
+      <div class="p-img"><img src="commercial-cooking-equipment-ss-worktables.jpg" data-fallback="https://images.pexels.com/photos/6375553/pexels-photo-6375553.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Commercial Cooking Equipment &amp; SS Worktables" loading="lazy"><div class="p-over"><h3>Commercial Cooking Equipment &amp; SS Worktables</h3><div class="p-detail"><p>Complete kitchen setups with durable stainless steel worktables.</p><ul><li>Ranges, fryers &amp; ovens</li><li>Custom SS fabrication</li><li>Easy-clean surfaces</li></ul><a class="p-more" href="contact.html">Enquire now &#8594;</a></div></div></div>
+    </article>
+    <article class="p-card" tabindex="0" data-c="kitchen">
+      <div class="p-img"><img src="pro14.png" alt="Fish &amp; Fresh Meat Display Counters" loading="lazy"><div class="p-over"><h3>Fish &amp; Fresh Meat Display Counters</h3><div class="p-detail"><p>Refrigerated counters that keep fish and meat fresh and attractive.</p><ul><li>Even cooling</li><li>Glass front display</li><li>Hygienic SS interior</li></ul><a class="p-more" href="contact.html">Enquire now &#8594;</a></div></div></div>
+    </article>
+    <article class="p-card" tabindex="0" data-c="kitchen">
+      <div class="p-img"><img src="bakery-display-counters-cooling-trolleys.jpg" data-fallback="https://images.pexels.com/photos/20634400/pexels-photo-20634400.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Bakery Display Counters &amp; Cooling Trolleys" loading="lazy"><div class="p-over"><h3>Bakery Display Counters &amp; Cooling Trolleys</h3><div class="p-detail"><p>Display counters and trolleys for cakes, breads and pastries.</p><ul><li>Glass showcase units</li><li>Multi-tray cooling trolleys</li><li>Custom shop sizes</li></ul><a class="p-more" href="contact.html">Enquire now &#8594;</a></div></div></div>
+    </article>
+    <article class="p-card" tabindex="0" data-c="kitchen">
+      <div class="p-img"><img src="retail-display-counter.jpg" data-fallback="https://images.pexels.com/photos/29380140/pexels-photo-29380140.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Retail Display Counter" loading="lazy"><div class="p-over"><h3>Retail Display Counter</h3><div class="p-detail"><p>Stylish counters for showcasing products at the point of sale.</p><ul><li>Glass &amp; wood finishes</li><li>Storage underneath</li><li>Made to your layout</li></ul><a class="p-more" href="contact.html">Enquire now &#8594;</a></div></div></div>
+    </article>
+    <article class="p-card" tabindex="0" data-c="checkout">
+      <div class="p-img"><img src="pro17.png" alt="Smart Checkout &amp; Cash Billing Counters" loading="lazy"><div class="p-over"><h3>Smart Checkout &amp; Cash Billing Counters</h3><div class="p-detail"><p>Billing counters designed for fast, smooth checkout.</p><ul><li>POS &amp; scanner ready</li><li>Cash drawer space</li><li>Single or double lane</li></ul><a class="p-more" href="contact.html">Enquire now &#8594;</a></div></div></div>
+    </article>
+    <article class="p-card" tabindex="0" data-c="checkout">
+      <div class="p-img"><img src="shopping-trolleys-hand-baskets.jpg" data-fallback="https://images.pexels.com/photos/5498233/pexels-photo-5498233.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Shopping Trolleys &amp; Hand Baskets" loading="lazy"><div class="p-over"><h3>Shopping Trolleys &amp; Hand Baskets</h3><div class="p-detail"><p>Durable trolleys and baskets for comfortable shopping.</p><ul><li>Smooth-rolling wheels</li><li>Plastic &amp; metal baskets</li><li>Stackable designs</li></ul><a class="p-more" href="contact.html">Enquire now &#8594;</a></div></div></div>
+    </article>
+    <article class="p-card" tabindex="0" data-c="checkout">
+      <div class="p-img"><img src="pro19.png" alt="Industrial Platform Loading Trolley" loading="lazy"><div class="p-over"><h3>Industrial Platform Loading Trolley</h3><div class="p-detail"><p>Strong platform trolleys for moving heavy loads easily.</p><ul><li>High weight capacity</li><li>Non-slip platform</li><li>Heavy-duty wheels</li></ul><a class="p-more" href="contact.html">Enquire now &#8594;</a></div></div></div>
+    </article>
+    <article class="p-card" tabindex="0" data-c="checkout">
+      <div class="p-img"><img src="pro20.png" alt="Hanging Solutions &amp; Pegboard Accessories" loading="lazy"><div class="p-over"><h3>Hanging Solutions &amp; Pegboard Accessories</h3><div class="p-detail"><p>Hooks, pegboards and accessories for hanging merchandise.</p><ul><li>Hooks in many sizes</li><li>Slatwall &amp; pegboard</li><li>Easy to reconfigure</li></ul><a class="p-more" href="contact.html">Enquire now &#8594;</a></div></div></div>
+    </article>
+    <article class="p-card" tabindex="0" data-c="checkout">
+      <div class="p-img"><img src="pro21.png" alt="Store Entrance &amp; Safety Hardware" loading="lazy"><div class="p-over"><h3>Store Entrance &amp; Safety Hardware</h3><div class="p-detail"><p>Entrance gates, guards and safety fittings for stores.</p><ul><li>Turnstiles &amp; barriers</li><li>Security guards</li><li>Durable finish</li></ul><a class="p-more" href="contact.html">Enquire now &#8594;</a></div></div></div>
+    </article>
+    <article class="p-card" tabindex="0" data-c="checkout">
+      <div class="p-img"><img src="pro22.png" alt="Thrass &amp; Commercial Weighing Scales" loading="lazy"><div class="p-over"><h3>Thrass &amp; Commercial Weighing Scales</h3><div class="p-detail"><p>Accurate digital scales for shops, markets and counters.</p><ul><li>Precise digital display</li><li>Various capacities</li><li>Retail &amp; bench models</li></ul><a class="p-more" href="contact.html">Enquire now &#8594;</a></div></div></div>
+    </article>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer" id="contact">
+  <div class="footer-top">
+    <div class="f-col reveal-up">
+      <a href="index.html" class="f-logo" aria-label="M.A Architecture & Interiors"><img src="logo.png" alt="M.A Architecture & Interiors logo"></a>
+      <p class="f-about">Practical, comfortable and thoughtfully planned spaces &mdash; architecture, interior design and construction support under one roof.</p>
+    </div>
+
+    <div class="f-col reveal-up">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="service.html">Services</a></li>
+        <li><a href="product.html">Products</a></li>
+        <li><a href="industries.html">Industries</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+
+
+    <div class="f-col f-contact reveal-up">
+      <h4>Contact Us</h4>
+      <p><small>Email</small><a class="f-email" href="mailto:march9847@gmail.com">march9847@gmail.com</a></p>
+      <p><small>Call</small><a class="f-phone" href="tel:+919847843437">+91 98478 43437</a></p>
+      <p><small>Address</small>Hilite Business Park<br>Calicut, Kerala</p>
+    </div>
+  </div>
+
+  <div class="footer-marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <div class="marquee-group"><span>M.A Architecture &amp; Interiors.  </span><span>M.A Architecture &amp; Interiors.  </span></div>
+      <div class="marquee-group"><span>M.A Architecture &amp; Interiors.  </span><span>M.A Architecture &amp; Interiors.  </span></div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>&copy; 2026 M.A Architecture &amp; Interiors. All rights reserved.</span>
+    <a href="#home" class="to-top" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 15l8-8 8 8"/></svg></a>
+  </div>
+</footer>
+
+<!-- Social icons (above nav) -->
+<div class="social-bar" aria-label="Social media">
+  <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook">
+    <svg viewBox="0 0 24 24"><path d="M13.5 22v-8.2h2.8l.5-3.3h-3.3V8.4c0-.9.4-1.7 1.8-1.7h1.6V3.8c-.3 0-1.3-.2-2.5-.2-2.6 0-4.3 1.6-4.3 4.4v2.5H7.3v3.3h2.8V22h3.4z"/></svg>
+  </a>
+  <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram">
+    <svg viewBox="0 0 24 24"><path d="M7.6 2h8.8A5.6 5.6 0 0 1 22 7.6v8.8a5.6 5.6 0 0 1-5.6 5.6H7.6A5.6 5.6 0 0 1 2 16.4V7.6A5.6 5.6 0 0 1 7.6 2zm0 1.8A3.8 3.8 0 0 0 3.8 7.6v8.8a3.8 3.8 0 0 0 3.8 3.8h8.8a3.8 3.8 0 0 0 3.8-3.8V7.6a3.8 3.8 0 0 0-3.8-3.8H7.6zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4zM17.3 5.9a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg>
+  </a>
+</div>
+
+<script>
+(function(){
+  // footer columns fade up one after another
+  const cols = [...document.querySelectorAll('.footer .reveal-up')];
+  cols.forEach((c, i) => c.style.transitionDelay = (i * 0.15) + 's');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, {threshold:.15});
+    cols.forEach(c => io.observe(c));
+  } else { cols.forEach(c => c.classList.add('in')); }
+
+  // mobile menu
+  const burger = document.getElementById('burger'), nav = document.getElementById('nav');
+  burger.addEventListener('click', () => { burger.classList.toggle('open'); nav.classList.toggle('open'); });
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    burger.classList.remove('open'); nav.classList.remove('open');
+  }));
+})();
+</script>
+<script>
+(function(){
+  const dark = [...document.querySelectorAll('.hero, .testimonials, .footer')];
+  const sync = () => {
+    const over = dark.some(el => { const r = el.getBoundingClientRect(); return r.top <= 60 && r.bottom > 60; });
+    document.body.classList.toggle('on-light', !over);
+  };
+  window.addEventListener('scroll', sync, {passive:true});
+  window.addEventListener('resize', sync);
+  sync();
+})();
+</script>
+<script>
+(function(){
+  // local photo first, then the Pexels one, else the plain grey tile
+  document.querySelectorAll('.p-img img').forEach(img=>{
+    const next=()=>{const u=img.dataset.fallback;if(u){delete img.dataset.fallback;img.src=u;}else img.style.visibility='hidden';};
+    img.addEventListener('error',next);
+    if(img.complete&&!img.naturalWidth)next();
+  });
+  const cards=[...document.querySelectorAll('.p-card')];
+  const hasIO='IntersectionObserver' in window;
+  // fade up each card as it scrolls into view
+  const io=hasIO?new IntersectionObserver(es=>{
+    let k=0;
+    es.forEach(en=>{
+      if(!en.isIntersecting)return;
+      const c=en.target;io.unobserve(c);
+      c.style.animationDelay=(k++*0.1)+'s';
+      c.classList.remove('pre');c.classList.add('fade-up');
+    });
+  },{threshold:.12,rootMargin:'0px 0px -40px 0px'}):null;
+  const arm=c=>{
+    if(!io)return;
+    io.unobserve(c);
+    c.classList.remove('fade-up');c.style.animationDelay='';
+    c.classList.add('pre');io.observe(c);
+  };
+  cards.forEach(arm);
+  const tabs=[...document.querySelectorAll('.tabs button')];
+  tabs.forEach(b=>b.addEventListener('click',()=>{
+    tabs.forEach(t=>{t.classList.toggle('on',t===b);t.setAttribute('aria-pressed',t===b);});
+    cards.forEach(c=>{c.hidden=b.dataset.f!=='all'&&c.dataset.c!==b.dataset.f;arm(c);});
+  }));
+})();
+</script>
+</body>
+</html>

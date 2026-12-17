@@ -409,6 +409,25 @@
   .field .msg{color:#b3362b}
   .enq-info hr{background:rgba(0,0,0,.12)}
   .enq-status{color:#232323}
+  .svc[data-n]::before{content:attr(data-n)}
+  /* wide drawing: show it whole */
+  [id="3d-design"] .svc-media .img{aspect-ratio:736/424}
+  [id="3d-design"] .svc-media img{object-position:center}
+  [id="structural-interior"] .svc-media .img{aspect-ratio:736/589}
+  [id="structural-interior"] .svc-media img{object-position:center}
+  [id="mep-services"] .svc-media .img{aspect-ratio:736/414}
+  [id="mep-services"] .svc-media img{object-position:center}
+  [id="rack-installation"] .svc-media .img{aspect-ratio:736/552}
+  [id="rack-installation"] .svc-media img{object-position:center}
+  [id="equipment-sourcing"] .svc-media .img{aspect-ratio:16/9}
+  [id="equipment-sourcing"] .svc-media img{object-position:center}
+  [id="erp-pos"] .svc-media .img{aspect-ratio:736/414}
+  [id="erp-pos"] .svc-media img{object-position:center}
+  [id="retail-revival"] .svc-media .img{aspect-ratio:564/375}
+  [id="retail-revival"] .svc-media img{object-position:center}
+
+  /* 7-item nav: keep it on one line on mid-size screens */
+  @media(min-width:861px) and (max-width:1250px){nav ul{gap:20px}nav a{font-size:14px;letter-spacing:.12em}}
 </style>
 </head>
 <body>
@@ -432,6 +451,8 @@
         <li><a href="index.html">Home</a></li>
         <li><a href="about.html">About</a></li>
         <li><a href="service.html" class="active">Services</a></li>
+        <li><a href="product.html">Products</a></li>
+        <li><a href="industries.html">Industries</a></li>
         <li><a href="gallery.html">Gallery</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
@@ -442,340 +463,346 @@
   <!-- Hero text -->
   <div class="hero-content swap" id="heroText">
     <h1>Our<br>Services</h1>
-    <p>From the first concept to the final handover, M.A Architecture &amp; Interiors offers architecture, interior design and project support &mdash; planned with clarity, care and creativity.</p>
+    <p>From the first concept to the final handover, M.A Architecture &amp; Interiors offers design, fit-out and business support &mdash; planned with clarity, care and creativity.</p>
   </div>
 
 </section>
 
-<!-- SERVICE 01 : HOME DESIGN & INTERIORS -->
-<section class="svc" id="home-design">
+<!-- SERVICE 01 -->
+<section class="svc" id="turnkey-fitout" data-n="" style="background-color:#f7f7f7">
   <div class="svc-wrap">
     <div class="svc-media" data-rv>
-      <div class="img"><img src="home-design.png" alt="Elegant modern living room interior with marble TV wall and false ceiling lighting" loading="lazy"></div>
-      <div class="svc-badge"><b>01</b>Home<br>Design</div>
+      <div class="img" style="aspect-ratio:16/10"><img src="turnkey-service.jpg" alt="Project team reviewing floor plans around a meeting table" loading="lazy" style="object-position:center"></div>
     </div>
+    <div class="svc-body">
+      <h2 data-rv>Turnkey Design<br>&amp; Fitout</h2>
+      <p class="svc-intro" data-rv>One team takes your project from the first site survey to handover. We plan, design, build, equip and install, so you don&rsquo;t have to coordinate separate suppliers.</p>
+      <a class="btn" href="turnkey.html" data-rv>Learn more</a>
+    </div>
+  </div>
+</section>
 
+<section class="svc" id="3d-design" data-n="01">
+  <div class="svc-wrap">
+    <div class="svc-media" data-rv>
+      <div class="img"><img src="cad-layout.jpg" alt="2D floor plan rising into a 3D model of a modern house" loading="lazy"></div>
+      <div class="svc-badge"><b>01</b>3D Design<br>&amp; CAD</div>
+    </div>
     <div class="svc-body">
       <div class="svc-eyebrow" data-rv>Service 01</div>
-      <h2 data-rv>Home Design<br>&amp; Interiors</h2>
-      <p class="svc-intro" data-rv>Your home should reflect your lifestyle and comfort. We design living spaces that are elegant, functional, and timeless.</p>
-
-      <ul class="svc-list">
+      <h2 data-rv>3D Design &amp;<br>CAD Layout</h2>
+      <p class="svc-intro" data-rv>See your space before it is built. We turn your requirements into clear layout drawings and 3D views you can review and approve.</p>
+      <ul class="svc-list two">
         <li data-rv>
           <span class="svc-ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 10h8M11 3v7M15 21v-7h6M11 14h4"/></svg></span>
-          <span class="svc-txt">Home planning &amp; layout design</span>
+          <span class="svc-txt">Site measurement &amp; survey</span>
         </li>
         <li data-rv>
           <span class="svc-ico"><svg viewBox="0 0 24 24"><path d="M4 11V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3"/><path d="M2 13a2 2 0 0 1 2-2 2 2 0 0 1 2 2v1h12v-1a2 2 0 0 1 2-2 2 2 0 0 1 2 2v5H2z"/><path d="M5 18v2M19 18v2"/></svg></span>
-          <span class="svc-txt">Living, bedroom &amp; kitchen interiors</span>
+          <span class="svc-txt">2D CAD floor layouts</span>
         </li>
         <li data-rv>
           <span class="svc-ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="7" rx="1"/><rect x="3" y="14" width="18" height="7" rx="1"/><path d="M10 6.5h4M10 17.5h4"/></svg></span>
-          <span class="svc-txt">Modular kitchen solutions</span>
+          <span class="svc-txt">3D interior views</span>
         </li>
         <li data-rv>
           <span class="svc-ico"><svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="1"/><path d="M12 2v20M9.5 11v2M14.5 11v2M4 18h16"/></svg></span>
-          <span class="svc-txt">Wardrobe &amp; storage planning</span>
+          <span class="svc-txt">Elevation &amp; ceiling drawings</span>
         </li>
         <li data-rv>
           <span class="svc-ico"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg></span>
-          <span class="svc-txt">Lighting &amp; false ceiling design</span>
+          <span class="svc-txt">Furniture &amp; rack layouts</span>
+        </li>
+        <li data-rv>
+          <span class="svc-ico"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M12 8v6M9 11h6M10 21v-3h4v3"/></svg></span>
+          <span class="svc-txt">Working drawings for site</span>
         </li>
       </ul>
-
     </div>
   </div>
 </section>
 
-<!-- SERVICE 02 : HOSPITAL SPACE DESIGN -->
-<section class="svc alt" id="hospital-design">
+<!-- SERVICE 02 -->
+<section class="svc alt" id="structural-interior" data-n="02">
   <div class="svc-wrap">
     <div class="svc-media" data-rv>
-      <div class="img"><img src="hospital-design.png" alt="Modern hospital building with glass facade, green terraces and landscaped entrance" loading="lazy"></div>
-      <div class="svc-badge"><b>02</b>Hospital<br>Design</div>
+      <div class="img"><img src="glass-interior.jpg" alt="Black-framed glass partitions around a lounge, with marble flooring and warm ceiling lights" loading="lazy"></div>
+      <div class="svc-badge"><b>02</b>Structural<br>&amp; Glass</div>
     </div>
-
     <div class="svc-body">
       <div class="svc-eyebrow" data-rv>Service 02</div>
-      <h2 data-rv>Hospital Space<br>Design</h2>
-      <p class="svc-intro" data-rv>Healthcare environments require careful planning and precision. We design hospital spaces that prioritize safety, hygiene, efficiency, and comfort.</p>
-
+      <h2 data-rv>Structural, Glass<br>&amp; Interior</h2>
+      <p class="svc-intro" data-rv>The shell, the frontage and the inside, planned together so each part fits the next.</p>
       <ul class="svc-list two">
         <li data-rv>
-          <span class="svc-ico"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M12 8v6M9 11h6M10 21v-3h4v3"/></svg></span>
-          <span class="svc-txt">Hospital layout planning</span>
-        </li>
-        <li data-rv>
           <span class="svc-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></span>
-          <span class="svc-txt">OPD &amp; consultation rooms</span>
+          <span class="svc-txt">Structural works</span>
         </li>
         <li data-rv>
           <span class="svc-ico"><svg viewBox="0 0 24 24"><path d="M3 18V6M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="1.6"/></svg></span>
-          <span class="svc-txt">ICU &amp; ward interiors</span>
+          <span class="svc-txt">Glass frontage &amp; partitions</span>
         </li>
         <li data-rv>
           <span class="svc-ico"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5.5 9.5A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-2.5L14 9V3M7.5 15h9"/></svg></span>
-          <span class="svc-txt">Diagnostic &amp; lab spaces</span>
+          <span class="svc-txt">False ceiling &amp; flooring</span>
         </li>
         <li data-rv>
           <span class="svc-ico"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 0 1-13.7 5.6L4 15.5M4 20v-4.5h4.5"/></svg></span>
-          <span class="svc-txt">Workflow efficiency planning</span>
+          <span class="svc-txt">Wall finishes &amp; panelling</span>
         </li>
         <li data-rv>
           <span class="svc-ico"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>
-          <span class="svc-txt">Hygienic material selection</span>
+          <span class="svc-txt">Doors &amp; entrance design</span>
         </li>
         <li data-rv>
           <span class="svc-ico"><svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.5 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg></span>
-          <span class="svc-txt">Patient-focused interiors</span>
+          <span class="svc-txt">Site supervision</span>
         </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICE 03 -->
+<section class="svc" id="mep-services" data-n="03">
+  <div class="svc-wrap">
+    <div class="svc-media" data-rv>
+      <div class="img"><img src="mep.jpg" alt="Monitor showing building services drawings and a 3D pipe and duct model, beside rolled plans" loading="lazy"></div>
+      <div class="svc-badge"><b>03</b>MEP</div>
+    </div>
+    <div class="svc-body">
+      <div class="svc-eyebrow" data-rv>Service 03</div>
+      <h2 data-rv>MEP<br>Services</h2>
+      <p class="svc-intro" data-rv>Mechanical, electrical and plumbing work planned around your layout, to reduce clashes and rework on site.</p>
+      <ul class="svc-list two">
         <li data-rv>
           <span class="svc-ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.800a3.5 3.5 0 0 1 0 6.400M18 14.300c2.2.7 3.5 2.6 3.5 5.7"/></svg></span>
-          <span class="svc-txt">Staff-friendly space planning</span>
+          <span class="svc-txt">Electrical layout &amp; wiring</span>
         </li>
         <li data-rv>
           <span class="svc-ico"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.900c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg></span>
-          <span class="svc-txt">Lighting for medical spaces</span>
+          <span class="svc-txt">Lighting planning</span>
         </li>
         <li data-rv>
           <span class="svc-ico"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="1.5"/><path d="M9 4V3h6v1M8.5 13l2.5 2.5 4.5-5"/></svg></span>
-          <span class="svc-txt">Compliance-ready design approach</span>
+          <span class="svc-txt">Air conditioning &amp; ventilation</span>
         </li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- SERVICE 03 : RETAIL & HYPERMARKET DESIGN -->
-<section class="svc s3" id="retail-design">
-  <div class="svc-wrap">
-    <div class="svc-media" data-rv>
-      <div class="img"><img src="retail-design.png" alt="Modern retail building with glass frontage, timber soffit and planted terrace" loading="lazy"></div>
-      <div class="svc-badge"><b>03</b>Retail<br>Design</div>
-    </div>
-
-    <div class="svc-body">
-      <div class="svc-eyebrow" data-rv>Service 03</div>
-      <h2 data-rv>Retail &amp; Hypermarket<br>Design</h2>
-      <p class="svc-intro" data-rv>We help retail businesses create well-organized and visually engaging spaces that enhance the customer experience.</p>
-
-      <ul class="svc-list two">
         <li data-rv>
           <span class="svc-ico"><svg viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12v9h14v-9"/></svg></span>
-          <span class="svc-txt">Hypermarket layout planning</span>
+          <span class="svc-txt">Plumbing &amp; drainage</span>
         </li>
         <li data-rv>
           <span class="svc-ico"><svg viewBox="0 0 24 24"><path d="M4 20l1-4L16 5a2.100 2.100 0 0 1 3 3L8 19z"/><path d="M14 7l3 3"/></svg></span>
-          <span class="svc-txt">Retail interior concept design</span>
+          <span class="svc-txt">Fire safety coordination</span>
         </li>
         <li data-rv>
           <span class="svc-ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 12h18"/><rect x="6" y="7" width="3" height="5"/><rect x="11" y="9" width="3" height="3"/><rect x="15" y="8" width="3" height="4"/><rect x="6" y="16" width="4" height="5"/><rect x="13" y="17" width="5" height="4"/></svg></span>
-          <span class="svc-txt">Display unit planning</span>
+          <span class="svc-txt">Power load planning</span>
         </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICE 04 -->
+<section class="svc alt" id="rack-installation" data-n="04">
+  <div class="svc-wrap">
+    <div class="svc-media" data-rv>
+      <div class="img"><img src="rack-setting.jpg" alt="Store interior with white double-sided display racks and slatted wall panels" loading="lazy"></div>
+      <div class="svc-badge"><b>04</b>Rack<br>Setting</div>
+    </div>
+    <div class="svc-body">
+      <div class="svc-eyebrow" data-rv>Service 04</div>
+      <h2 data-rv>Rack Setting &amp;<br>Installation</h2>
+      <p class="svc-intro" data-rv>Racks arranged to suit your products, your floor area and the way customers move through the store.</p>
+      <ul class="svc-list two">
         <li data-rv>
           <span class="svc-ico"><svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7M12 11v10"/></svg></span>
-          <span class="svc-txt">Shelving &amp; storage solutions</span>
+          <span class="svc-txt">Rack layout planning</span>
         </li>
         <li data-rv>
           <span class="svc-ico"><svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="11" rx="1"/><path d="M7 9V4h10v5M7 14h4M15 14h2"/></svg></span>
-          <span class="svc-txt">Cash counter design</span>
+          <span class="svc-txt">Wall &amp; gondola racks</span>
         </li>
         <li data-rv>
           <span class="svc-ico"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg></span>
-          <span class="svc-txt">Lighting &amp; zoning concepts</span>
+          <span class="svc-txt">Storage racking</span>
         </li>
         <li data-rv>
           <span class="svc-ico"><svg viewBox="0 0 24 24"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6"/></svg></span>
-          <span class="svc-txt">Customer movement planning</span>
+          <span class="svc-txt">Aisle spacing</span>
         </li>
         <li data-rv>
           <span class="svc-ico"><svg viewBox="0 0 24 24"><path d="M3 12V3h9l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg></span>
-          <span class="svc-txt">Brand-focused interiors</span>
+          <span class="svc-txt">Assembly &amp; installation</span>
         </li>
         <li data-rv>
           <span class="svc-ico"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><rect x="9" y="9" width="6" height="6"/></svg></span>
-          <span class="svc-txt">Space efficiency optimization</span>
-        </li>
-        <li data-rv>
-          <span class="svc-ico"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/></svg></span>
-          <span class="svc-txt">Turnkey retail solutions</span>
+          <span class="svc-txt">Display adjustments</span>
         </li>
       </ul>
     </div>
   </div>
 </section>
 
-<!-- SERVICE 04 : INTERIOR DESIGN SOLUTIONS -->
-<section class="svc alt s4" id="interior-design">
+<!-- SERVICE 05 -->
+<section class="svc" id="equipment-sourcing" data-n="05">
   <div class="svc-wrap">
     <div class="svc-media" data-rv>
-      <div class="img"><img src="interior-design.png" alt="Luxurious bedroom interior with feature ceiling lighting, timber panelling and chevron flooring" loading="lazy"></div>
-      <div class="svc-badge"><b>04</b>Interior<br>Design</div>
+      <div class="img"><img src="equipment.jpg" alt="Industrial workshop floor with machines, workstations and metal parts" loading="lazy"></div>
+      <div class="svc-badge"><b>05</b>Equipment</div>
     </div>
-
     <div class="svc-body">
-      <div class="svc-eyebrow" data-rv>Service 04</div>
-      <h2 data-rv>Interior Design<br>Solutions</h2>
-      <p class="svc-intro" data-rv>Our interior designs are a perfect blend of practicality and aesthetics, customized to suit your purpose and budget.</p>
-
+      <div class="svc-eyebrow" data-rv>Service 05</div>
+      <h2 data-rv>Equipment<br>Sourcing</h2>
+      <p class="svc-intro" data-rv>We help you choose and arrange the equipment your space needs, matched to your layout and budget.</p>
       <ul class="svc-list two">
         <li data-rv>
+          <span class="svc-ico"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/></svg></span>
+          <span class="svc-txt">Requirement listing</span>
+        </li>
+        <li data-rv>
           <span class="svc-ico"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 17v4M17 19h4"/></svg></span>
-          <span class="svc-txt">Interior concept development</span>
+          <span class="svc-txt">Billing counters</span>
         </li>
         <li data-rv>
           <span class="svc-ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 10h8M11 3v7M15 21v-7h6M11 14h4"/></svg></span>
-          <span class="svc-txt">Space planning &amp; layouts</span>
+          <span class="svc-txt">Refrigeration units</span>
         </li>
         <li data-rv>
           <span class="svc-ico"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12L4 7.5M12 12v9"/></svg></span>
-          <span class="svc-txt">3D design visualization</span>
+          <span class="svc-txt">Trolleys &amp; baskets</span>
         </li>
         <li data-rv>
           <span class="svc-ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M10 8l5 2-5 2zM8 21h8M12 16v5"/></svg></span>
-          <span class="svc-txt">Walkthrough presentations</span>
+          <span class="svc-txt">Price comparison</span>
         </li>
         <li data-rv>
           <span class="svc-ico"><svg viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/><path d="M9 14a3 3 0 0 0 3 3"/></svg></span>
-          <span class="svc-txt">Material &amp; color selection</span>
+          <span class="svc-txt">Delivery coordination</span>
         </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICE 06 -->
+<section class="svc alt" id="erp-pos" data-n="06">
+  <div class="svc-wrap">
+    <div class="svc-media" data-rv>
+      <div class="img"><img src="erp-pos.jpg" alt="Shop counter with a billing screen, barcode scanner, card machine and receipt printer" loading="lazy"></div>
+      <div class="svc-badge"><b>06</b>ERP<br>&amp; POS</div>
+    </div>
+    <div class="svc-body">
+      <div class="svc-eyebrow" data-rv>Service 06</div>
+      <h2 data-rv>ERP &amp;<br>POS</h2>
+      <p class="svc-intro" data-rv>Billing and stock systems that help you keep track of sales and inventory from the first day.</p>
+      <ul class="svc-list two">
         <li data-rv>
           <span class="svc-ico"><svg viewBox="0 0 24 24"><path d="M3 8l9-5 9 5-9 5z"/><path d="M3 12l9 5 9-5M3 16l9 5 9-5"/></svg></span>
-          <span class="svc-txt">Flooring &amp; wall finishes</span>
+          <span class="svc-txt">Billing software setup</span>
         </li>
         <li data-rv>
           <span class="svc-ico"><svg viewBox="0 0 24 24"><path d="M4 11V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3"/><path d="M2 13a2 2 0 0 1 2-2 2 2 0 0 1 2 2v1h12v-1a2 2 0 0 1 2-2 2 2 0 0 1 2 2v5H2z"/><path d="M5 18v2M19 18v2"/></svg></span>
-          <span class="svc-txt">Furniture layout design</span>
+          <span class="svc-txt">POS hardware</span>
         </li>
         <li data-rv>
           <span class="svc-ico"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg></span>
-          <span class="svc-txt">Lighting design concepts</span>
+          <span class="svc-txt">Barcode &amp; label printing</span>
         </li>
         <li data-rv>
           <span class="svc-ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16"/><path d="M3 9h18M9 9v11"/></svg></span>
-          <span class="svc-txt">Ceiling &amp; elevation design</span>
+          <span class="svc-txt">Stock management</span>
         </li>
         <li data-rv>
           <span class="svc-ico"><svg viewBox="0 0 24 24"><path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg></span>
-          <span class="svc-txt">Design detailing support</span>
+          <span class="svc-txt">Sales reports</span>
+        </li>
+        <li data-rv>
+          <span class="svc-ico"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6"/></svg></span>
+          <span class="svc-txt">Staff training</span>
         </li>
       </ul>
     </div>
   </div>
 </section>
 
-<!-- SERVICE 05 : CONSTRUCTION & EXECUTION -->
-<section class="svc s5" id="construction">
+<!-- SERVICE 07 -->
+<section class="svc" id="retail-revival" data-n="07">
   <div class="svc-wrap">
     <div class="svc-media" data-rv>
-      <div class="img"><img src="construction-design.png" alt="Engineers reviewing blueprints on a villa construction site with a hard hat and model house" loading="lazy"></div>
-      <div class="svc-badge"><b>05</b>Construction<br>&amp; Execution</div>
+      <div class="img"><img src="retail-revival.jpg" alt="Supermarket interior with a curved timber ceiling and lit product aisles" loading="lazy"></div>
+      <div class="svc-badge"><b>07</b>Retail<br>Revival</div>
     </div>
-
     <div class="svc-body">
-      <div class="svc-eyebrow" data-rv>Service 05</div>
-      <h2 data-rv>Construction<br>&amp; Execution</h2>
-      <p class="svc-intro" data-rv>We offer reliable construction services supported by experienced engineers and systematic project management.</p>
-
+      <div class="svc-eyebrow" data-rv>Service 07</div>
+      <h2 data-rv>Retail<br>Revival</h2>
+      <p class="svc-intro" data-rv>Give an existing store a fresh start. We study what is not working and plan practical changes to layout, display and lighting.</p>
       <ul class="svc-list two">
         <li data-rv>
-          <span class="svc-ico"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6"/></svg></span>
-          <span class="svc-txt">Civil construction services</span>
-        </li>
-        <li data-rv>
           <span class="svc-ico"><svg viewBox="0 0 24 24"><path d="M3 4h18M3 20h18M6 4v16M18 4v16M6 8l12 8M18 8L6 16"/></svg></span>
-          <span class="svc-txt">Structural execution</span>
+          <span class="svc-txt">Store assessment</span>
         </li>
         <li data-rv>
           <span class="svc-ico"><svg viewBox="0 0 24 24"><path d="M3 17h18v3H3z"/><path d="M5 17a7 7 0 0 1 14 0"/><path d="M12 6v6"/></svg></span>
-          <span class="svc-txt">Site supervision</span>
+          <span class="svc-txt">Layout rework</span>
         </li>
         <li data-rv>
           <span class="svc-ico"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="M21 21l-6-6M7.5 10l2 2 3.5-4"/></svg></span>
-          <span class="svc-txt">Quality material control</span>
+          <span class="svc-txt">Display refresh</span>
         </li>
         <li data-rv>
           <span class="svc-ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.3c2.2.7 3.5 2.6 3.5 5.7"/></svg></span>
-          <span class="svc-txt">Skilled workforce management</span>
+          <span class="svc-txt">Lighting upgrade</span>
         </li>
         <li data-rv>
           <span class="svc-ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="1"/><path d="M3 10h18M8 3v4M16 3v4M8 14h3"/></svg></span>
-          <span class="svc-txt">Timeline planning</span>
+          <span class="svc-txt">Frontage &amp; signage update</span>
         </li>
         <li data-rv>
           <span class="svc-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 8h8M8 12h8M10 8c4 0 4 5 0 5l5 4"/></svg></span>
-          <span class="svc-txt">Budget execution control</span>
-        </li>
-        <li data-rv>
-          <span class="svc-ico"><svg viewBox="0 0 24 24"><path d="M3 12h15M13 6l6 6-6 6"/></svg></span>
-          <span class="svc-txt">Design-to-build support</span>
-        </li>
-        <li data-rv>
-          <span class="svc-ico"><svg viewBox="0 0 24 24"><path d="M14 4l6 6-3 3-6-6z"/><path d="M12.5 8.5L4 17a2 2 0 0 0 3 3l8.5-8.5"/></svg></span>
-          <span class="svc-txt">Renovation &amp; reconstruction</span>
-        </li>
-        <li data-rv>
-          <span class="svc-ico"><svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h12l-2 4 2 4H5"/></svg></span>
-          <span class="svc-txt">Project handover management</span>
+          <span class="svc-txt">Phased renovation</span>
         </li>
       </ul>
     </div>
   </div>
 </section>
 
-<!-- SERVICE 06 : SMART BUDGET SOLUTIONS -->
-<section class="svc alt s6" id="budget-solutions">
+<!-- SERVICE 08 -->
+<section class="svc alt" id="business-consultation" data-n="08">
   <div class="svc-wrap">
     <div class="svc-media" data-rv>
       <div class="img"><img src="budget-design.png" alt="Designers reviewing floor plans, material swatches and a tablet on a planning table" loading="lazy"></div>
-      <div class="svc-badge"><b>06</b>Smart<br>Budget</div>
+      <div class="svc-badge"><b>08</b>Consultation</div>
     </div>
-
     <div class="svc-body">
-      <div class="svc-eyebrow" data-rv>Service 06</div>
-      <h2 data-rv>Smart Budget<br>Solutions</h2>
-      <p class="svc-intro" data-rv>High quality does not have to come with high cost. We specialize in cost-effective design solutions without compromising on finishing or durability.</p>
-
+      <div class="svc-eyebrow" data-rv>Service 08</div>
+      <h2 data-rv>Business<br>Consultation</h2>
+      <p class="svc-intro" data-rv>Talk through your idea before you spend on it. We help you plan the space, the budget and the order of work.</p>
       <ul class="svc-list two">
         <li data-rv>
+          <span class="svc-ico"><svg viewBox="0 0 24 24"><path d="M3 12h15M13 6l6 6-6 6"/></svg></span>
+          <span class="svc-txt">Project discussion</span>
+        </li>
+        <li data-rv>
+          <span class="svc-ico"><svg viewBox="0 0 24 24"><path d="M14 4l6 6-3 3-6-6z"/><path d="M12.5 8.5L4 17a2 2 0 0 0 3 3l8.5-8.5"/></svg></span>
+          <span class="svc-txt">Space requirement planning</span>
+        </li>
+        <li data-rv>
+          <span class="svc-ico"><svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h12l-2 4 2 4H5"/></svg></span>
+          <span class="svc-txt">Budget estimation</span>
+        </li>
+        <li data-rv>
           <span class="svc-ico"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h13v4"/><rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="16.5" cy="13.5" r="1.2"/></svg></span>
-          <span class="svc-txt">Budget-focused planning</span>
+          <span class="svc-txt">Work schedule planning</span>
         </li>
         <li data-rv>
           <span class="svc-ico"><svg viewBox="0 0 24 24"><path d="M3 7l6 6 4-4 8 8"/><path d="M15 17h6v-6"/></svg></span>
-          <span class="svc-txt">Cost optimization strategies</span>
+          <span class="svc-txt">Material guidance</span>
         </li>
         <li data-rv>
           <span class="svc-ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><circle cx="17" cy="17" r="4"/></svg></span>
-          <span class="svc-txt">Smart material selection</span>
-        </li>
-        <li data-rv>
-          <span class="svc-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></span>
-          <span class="svc-txt">Value engineering approach</span>
-        </li>
-        <li data-rv>
-          <span class="svc-ico"><svg viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></span>
-          <span class="svc-txt">Space-saving solutions</span>
-        </li>
-        <li data-rv>
-          <span class="svc-ico"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span>
-          <span class="svc-txt">Transparent cost planning</span>
-        </li>
-        <li data-rv>
-          <span class="svc-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg></span>
-          <span class="svc-txt">Quality-driven execution</span>
-        </li>
-        <li data-rv>
-          <span class="svc-ico"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 21h14M5 7h14"/><path d="M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/></svg></span>
-          <span class="svc-txt">Balanced design decisions</span>
-        </li>
-        <li data-rv>
-          <span class="svc-ico"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="14" height="6" rx="1"/><path d="M18 6h2v5h-9v4M10 15h2v6h-2z"/></svg></span>
-          <span class="svc-txt">Practical finishing choices</span>
-        </li>
-        <li data-rv>
-          <span class="svc-ico"><svg viewBox="0 0 24 24"><path d="M12 21v-9"/><path d="M12 12c0-4 2.5-6 7-6 0 4-2.5 6-7 6zM12 15c0-3-2-5-6-5 0 3 2 5 6 5z"/></svg></span>
-          <span class="svc-txt">Long-term value solutions</span>
+          <span class="svc-txt">Opening preparation</span>
         </li>
       </ul>
     </div>
@@ -790,7 +817,7 @@
     <div class="cta-eyebrow" data-rv>Let&rsquo;s Build Together</div>
     <h2 data-rv>Designed<br>Around <span>You</span></h2>
     <p class="cta-lead" data-rv>Every project begins with understanding your needs and expectations. Our team works closely with clients to deliver spaces that are thoughtful, efficient, and built with lasting quality.</p>
-    <p class="cta-sub" data-rv>From homes to hospitals and retail spaces, we ensure each project reflects purpose, comfort, and design clarity.</p>
+    <p class="cta-sub" data-rv>From first layout to opening day, we ensure each project reflects purpose, comfort, and design clarity.</p>
     <a href="contact.html" class="btn" data-rv>Get in Touch</a>
   </div>
 </section>
@@ -809,6 +836,8 @@
         <li><a href="index.html">Home</a></li>
         <li><a href="about.html">About</a></li>
         <li><a href="service.html">Services</a></li>
+        <li><a href="product.html">Products</a></li>
+        <li><a href="industries.html">Industries</a></li>
         <li><a href="gallery.html">Gallery</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
