@@ -408,6 +408,17 @@
   .sup ul{padding-left:18px;font-size:13px;line-height:2;color:#555}
   .sup a{display:inline-block;margin-top:22px;padding:13px 30px;background:#111;color:#fff;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
   @media(max-width:600px){.sup{padding:24px 16px}.sup-grid{grid-template-columns:1fr}.sup h3{font-size:20px}.p-view{font-size:10px;letter-spacing:.1em;margin:0 10px 8px 0}}
+  /* ---------- MOBILE: 1 CARD PER ROW ---------- */
+  @media(max-width:600px){
+    .catalog{padding-left:16px;padding-right:16px}
+    .grid{grid-template-columns:1fr;gap:18px}
+    .p-over,.p-card:hover .p-over,.p-card:focus-within .p-over{padding:18px 18px 22px}
+    .p-over h3{font-size:17px;letter-spacing:.08em}
+    .p-detail p{font-size:14px;line-height:1.7}
+    .p-detail li{font-size:13px;line-height:1.8;padding-left:16px}
+    .p-detail li::before{width:8px}
+    .p-view{font-size:12px;letter-spacing:.18em}
+  }
 </style>
 </head>
 <body>
