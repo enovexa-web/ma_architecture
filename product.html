@@ -337,6 +337,77 @@
     .tabs button{white-space:normal;min-width:0;min-height:52px;padding:10px 8px;font-size:11px;line-height:1.5;border-radius:4px}
     .tabs button:first-child{grid-column:1/-1}
   }
+  /* ---------- 2 CARDS PER ROW, TEXT BELOW IMAGE ---------- */
+  .tabs{flex-wrap:wrap}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:1400px}
+  .p-card{background:#fff;border:1px solid #e6e6e6}
+  .p-img{aspect-ratio:auto;background:none;overflow:visible}
+  .p-img img{aspect-ratio:4/3;height:auto;background:#d5d5d5}
+  .p-card:hover .p-img img,.p-card:focus-within .p-img img{transform:none}
+  .p-over,.p-card:hover .p-over,.p-card:focus-within .p-over{position:static;background:none;color:#232323;padding:22px 24px 26px}
+  .p-detail,.p-card:hover .p-detail,.p-card:focus-within .p-detail{max-height:none;opacity:1;margin-top:12px}
+  .p-detail p{color:#555}
+  .p-detail li{color:#555;font-size:14px}
+  .p-more{color:#8a6238;border-color:#8a6238}
+  .p-more:hover{color:#232323;border-color:#232323}
+  @media(max-width:600px){
+    .catalog{padding-left:10px;padding-right:10px}
+    .grid{gap:10px}
+    .p-over,.p-card:hover .p-over,.p-card:focus-within .p-over{padding:12px 10px 16px}
+    .p-over h3{font-size:12px;letter-spacing:.04em;overflow-wrap:break-word}
+    .p-detail p{font-size:11px;line-height:1.6}
+    .p-detail ul{margin:8px 0 12px}
+    .p-detail li{font-size:11px;line-height:1.6;padding-left:11px;margin-bottom:3px}
+    .p-detail li::before{width:6px}
+    .p-more{font-size:10px;letter-spacing:.1em}
+  }
+  /* ---------- PC: MORE DETAILS SLIDE UP ON HOVER ---------- */
+  @media(hover:hover) and (min-width:861px){
+    .p-card{background:#222;border:0}
+    .p-img{aspect-ratio:4/3;overflow:hidden}
+    .p-img img{aspect-ratio:auto;height:100%}
+    .p-card:hover .p-img img,.p-card:focus-within .p-img img{transform:scale(1.07)}
+    .p-over,.p-card:hover .p-over,.p-card:focus-within .p-over{position:absolute;color:#fff;padding:70px 28px 24px;background:linear-gradient(transparent,rgba(0,0,0,.85) 60%)}
+    .p-card:hover .p-over,.p-card:focus-within .p-over{background:linear-gradient(transparent,rgba(12,12,12,.94) 20%)}
+    .p-detail{max-height:0;opacity:0;margin-top:0}
+    .p-card:hover .p-detail,.p-card:focus-within .p-detail{max-height:420px;opacity:1;margin-top:10px}
+    .p-detail p{color:#eee}
+    .p-detail ul{margin:8px 0 12px}
+    .p-detail li{color:#ddd;font-size:13px;line-height:1.7}
+    .p-more{color:#c9a27a;border-color:#c9a27a}
+    .p-more:hover{color:#fff;border-color:#fff}
+  }
+  @media(hover:hover) and (min-width:861px) and (max-width:1200px){.p-img{aspect-ratio:4/4.6}}
+
+  /* ---------- FADE UP ---------- */
+  @keyframes cardUp{from{opacity:0;transform:translateY(80px)}to{opacity:1;transform:none}}
+  .p-card.fade-up{animation-duration:1.1s}
+  .side-head,.tabs{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+  .side-head.in,.tabs.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){.side-head,.tabs{opacity:1;transform:none;transition:none}}
+  /* ---------- PC: HEADING + SENTENCE FIRST, REST ON HOVER ---------- */
+  @media(hover:hover) and (min-width:861px){
+    .p-detail,.p-card:hover .p-detail,.p-card:focus-within .p-detail{max-height:none;opacity:1;margin-top:10px;overflow:visible}
+    .p-detail ul,.p-detail .p-more{display:block;width:fit-content;max-height:0;opacity:0;overflow:hidden;margin:0;padding-bottom:0;border-bottom-width:0;transition:max-height .6s cubic-bezier(.2,.7,.2,1),opacity .5s,margin .5s}
+    .p-card:hover .p-detail ul,.p-card:focus-within .p-detail ul{max-height:260px;opacity:1;margin:8px 0 12px}
+    .p-card:hover .p-detail .p-more,.p-card:focus-within .p-detail .p-more{max-height:40px;opacity:1;padding-bottom:3px;border-bottom-width:1px}
+  }
+  /* ---------- DETAILS POPUP ---------- */
+  .p-view{font:inherit;font-size:12px;letter-spacing:.18em;text-transform:uppercase;background:none;border:0;border-bottom:1px solid currentColor;color:inherit;padding:0 0 3px;margin-right:20px;cursor:pointer}
+  .sup{width:min(820px,calc(100% - 24px));max-height:88vh;margin:auto;border:0;border-radius:8px;padding:34px 30px;color:#232323;background:#fff;overflow-y:auto}
+  .sup[open]{animation:cardUp .5s cubic-bezier(.2,.7,.2,1)}
+  .sup::backdrop{background:rgba(0,0,0,.65)}
+  .sup-x{float:right;font-size:28px;line-height:1;background:none;border:0;cursor:pointer;color:#232323}
+  .sup h3{font-family:'Oswald',sans-serif;font-weight:300;font-size:26px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+  .sup small{display:block;font-size:13px;color:#8a6238;margin-bottom:22px}
+  .sup-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .sup-item{border:1px solid #e6e6e6;border-left:3px solid #8a6238;padding:14px 16px}
+  .sup-item b{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
+  .sup-item span{font-size:13px;line-height:1.6;color:#555}
+  .sup h4{margin:26px 0 10px;font-size:14px;letter-spacing:.1em;text-transform:uppercase}
+  .sup ul{padding-left:18px;font-size:13px;line-height:2;color:#555}
+  .sup a{display:inline-block;margin-top:22px;padding:13px 30px;background:#111;color:#fff;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+  @media(max-width:600px){.sup{padding:24px 16px}.sup-grid{grid-template-columns:1fr}.sup h3{font-size:20px}.p-view{font-size:10px;letter-spacing:.1em;margin:0 10px 8px 0}}
 </style>
 </head>
 <body>
@@ -388,70 +459,70 @@
   </div>
   <div class="grid">
     <article class="p-card" tabindex="0" data-c="retail">
-      <div class="p-img"><img src="pro1.png" alt="Supermarket Gondola &amp; Wall Racks" loading="lazy"><div class="p-over"><h3>Supermarket Gondola &amp; Wall Racks</h3><div class="p-detail"><p>Heavy-duty steel gondola shelving for supermarkets and grocery stores.</p><ul><li>Single &amp; double-sided units</li><li>Adjustable shelves &amp; hooks</li><li>Powder-coated finish</li></ul><a class="p-more" href="contact.html">Enquire now &#8594;</a></div></div></div>
+      <div class="p-img"><img src="pro1.png" alt="Supermarket Gondola &amp; Wall Racks" loading="lazy"><div class="p-over"><h3>Supermarket Gondola &amp; Wall Racks</h3><div class="p-detail"><p>Heavy-duty steel gondola shelving for supermarkets and grocery stores.</p><ul><li>Single &amp; double-sided units</li><li>Adjustable shelves &amp; hooks</li><li>Powder-coated finish</li><li>Suits grocery and pharmacy aisles</li><li>Shelf layout planned to your store</li></ul></div></div></div>
     </article>
     <article class="p-card" tabindex="0" data-c="retail">
-      <div class="p-img"><img src="pro2.png" alt="Fruits &amp; Vegetable Display Racks" loading="lazy"><div class="p-over"><h3>Fruits &amp; Vegetable Display Racks</h3><div class="p-detail"><p>Open, tiered racks that keep fresh produce visible and easy to pick.</p><ul><li>Slanted &amp; stepped layouts</li><li>Rust-resistant frame</li><li>Wood or metal crates</li></ul><a class="p-more" href="contact.html">Enquire now &#8594;</a></div></div></div>
+      <div class="p-img"><img src="pro2.png" alt="Fruits &amp; Vegetable Display Racks" loading="lazy"><div class="p-over"><h3>Fruits &amp; Vegetable Display Racks</h3><div class="p-detail"><p>Open, tiered racks that keep fresh produce visible and easy to pick.</p><ul><li>Slanted &amp; stepped layouts</li><li>Rust-resistant frame</li><li>Wood or metal crates</li><li>Better airflow around produce</li><li>Easy to restock through the day</li></ul></div></div></div>
     </article>
     <article class="p-card" tabindex="0" data-c="retail">
-      <div class="p-img"><img src="pro3.png" alt="Dry Fruits &amp; Nut Dispensers" loading="lazy"><div class="p-over"><h3>Dry Fruits &amp; Nut Dispensers</h3><div class="p-detail"><p>Clean, hygienic bulk dispensers for nuts, dry fruits and spices.</p><ul><li>Gravity-fed bins</li><li>Food-grade, easy to clean</li><li>Counter or wall mount</li></ul><a class="p-more" href="contact.html">Enquire now &#8594;</a></div></div></div>
+      <div class="p-img"><img src="pro3.png" alt="Dry Fruits &amp; Nut Dispensers" loading="lazy"><div class="p-over"><h3>Dry Fruits &amp; Nut Dispensers</h3><div class="p-detail"><p>Clean, hygienic bulk dispensers for nuts, dry fruits and spices.</p><ul><li>Gravity-fed bins</li><li>Food-grade, easy to clean</li><li>Counter or wall mount</li><li>Clear front for product visibility</li><li>Helps keep stock dust-free</li></ul></div></div></div>
     </article>
     <article class="p-card" tabindex="0" data-c="retail">
-      <div class="p-img"><img src="pro4.png" alt="Textile, Garment &amp; Footwear Racks" loading="lazy"><div class="p-over"><h3>Textile, Garment &amp; Footwear Racks</h3><div class="p-detail"><p>Display racks built for apparel and shoe stores of any size.</p><ul><li>Hanging rails &amp; wall bars</li><li>Shoe shelves &amp; shelving</li><li>Custom heights</li></ul><a class="p-more" href="contact.html">Enquire now &#8594;</a></div></div></div>
+      <div class="p-img"><img src="pro4.png" alt="Textile, Garment &amp; Footwear Racks" loading="lazy"><div class="p-over"><h3>Textile, Garment &amp; Footwear Racks</h3><div class="p-detail"><p>Display racks built for apparel and shoe stores of any size.</p><ul><li>Hanging rails &amp; wall bars</li><li>Shoe shelves &amp; shelving</li><li>Custom heights</li><li>Suits boutiques and large showrooms</li><li>Neat, organised presentation</li></ul></div></div></div>
     </article>
     <article class="p-card" tabindex="0" data-c="retail">
-      <div class="p-img"><img src="pro5.png" alt="Hospital &amp; Clinic Shelving" loading="lazy"><div class="p-over"><h3>Hospital &amp; Clinic Shelving</h3><div class="p-detail"><p>Sturdy, easy-to-sanitise shelving for medical stores and clinics.</p><ul><li>Smooth, safe edges</li><li>Stainless or coated steel</li><li>Modular sizes</li></ul><a class="p-more" href="contact.html">Enquire now &#8594;</a></div></div></div>
+      <div class="p-img"><img src="pro5.png" alt="Hospital &amp; Clinic Shelving" loading="lazy"><div class="p-over"><h3>Hospital &amp; Clinic Shelving</h3><div class="p-detail"><p>Sturdy, easy-to-sanitise shelving for medical stores and clinics.</p><ul><li>Smooth, safe edges</li><li>Stainless or coated steel</li><li>Modular sizes</li><li>Keeps medicines and supplies sorted</li><li>Fits compact pharmacy spaces</li></ul></div></div></div>
     </article>
     <article class="p-card" tabindex="0" data-c="retail">
-      <div class="p-img"><img src="pro6.png" alt="Bookstore &amp; Stationery Racks" loading="lazy"><div class="p-over"><h3>Bookstore &amp; Stationery Racks</h3><div class="p-detail"><p>Neat display units for books, stationery and gift items.</p><ul><li>Angled book shelves</li><li>Wall &amp; island units</li><li>Label holders</li></ul><a class="p-more" href="contact.html">Enquire now &#8594;</a></div></div></div>
+      <div class="p-img"><img src="pro6.png" alt="Bookstore &amp; Stationery Racks" loading="lazy"><div class="p-over"><h3>Bookstore &amp; Stationery Racks</h3><div class="p-detail"><p>Neat display units for books, stationery and gift items.</p><ul><li>Angled book shelves</li><li>Wall &amp; island units</li><li>Label holders</li><li>Suits libraries and book shops</li><li>Organised by category</li></ul></div></div></div>
     </article>
     <article class="p-card" tabindex="0" data-c="warehouse">
-      <div class="p-img"><img src="selective-double-deep-racks.jpg" data-fallback="https://images.pexels.com/photos/4483610/pexels-photo-4483610.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Selective &amp; Double-Deep Racks" loading="lazy"><div class="p-over"><h3>Selective &amp; Double-Deep Racks</h3><div class="p-detail"><p>Pallet racking for high-volume storage and quick access.</p><ul><li>Heavy load capacity</li><li>Adjustable beam levels</li><li>Space-saving double-deep</li></ul><a class="p-more" href="contact.html">Enquire now &#8594;</a></div></div></div>
+      <div class="p-img"><img src="selective-double-deep-racks.jpg" data-fallback="https://images.pexels.com/photos/4483610/pexels-photo-4483610.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Selective &amp; Double-Deep Racks" loading="lazy"><div class="p-over"><h3>Selective &amp; Double-Deep Racks</h3><div class="p-detail"><p>Pallet racking for high-volume storage and quick access.</p><ul><li>Heavy load capacity</li><li>Adjustable beam levels</li><li>Space-saving double-deep</li><li>Good for distribution centres</li><li>Makes stock counting easier</li></ul></div></div></div>
     </article>
     <article class="p-card" tabindex="0" data-c="warehouse">
-      <div class="p-img"><img src="slotted-angle-boltless-steel-racks.jpg" data-fallback="https://images.pexels.com/photos/4487364/pexels-photo-4487364.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Slotted Angle &amp; Boltless Steel Racks" loading="lazy"><div class="p-over"><h3>Slotted Angle &amp; Boltless Steel Racks</h3><div class="p-detail"><p>Flexible, easy-to-assemble steel racks for stores and godowns.</p><ul><li>No-bolt quick assembly</li><li>Multiple shelf levels</li><li>Light to medium duty</li></ul><a class="p-more" href="contact.html">Enquire now &#8594;</a></div></div></div>
+      <div class="p-img"><img src="slotted-angle-boltless-steel-racks.jpg" data-fallback="https://images.pexels.com/photos/4487364/pexels-photo-4487364.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Slotted Angle &amp; Boltless Steel Racks" loading="lazy"><div class="p-over"><h3>Slotted Angle &amp; Boltless Steel Racks</h3><div class="p-detail"><p>Flexible, easy-to-assemble steel racks for stores and godowns.</p><ul><li>No-bolt quick assembly</li><li>Multiple shelf levels</li><li>Light to medium duty</li><li>Easy to shift and re-arrange</li><li>Suits back stores and offices</li></ul></div></div></div>
     </article>
     <article class="p-card" tabindex="0" data-c="warehouse">
-      <div class="p-img"><img src="pro9.png" alt="Cold Storage &amp; Freezer Racking" loading="lazy"><div class="p-over"><h3>Cold Storage &amp; Freezer Racking</h3><div class="p-detail"><p>Corrosion-resistant racking built for low-temperature rooms.</p><ul><li>Galvanised / epoxy finish</li><li>Withstands sub-zero use</li><li>Custom bay sizes</li></ul><a class="p-more" href="contact.html">Enquire now &#8594;</a></div></div></div>
+      <div class="p-img"><img src="pro9.png" alt="Cold Storage &amp; Freezer Racking" loading="lazy"><div class="p-over"><h3>Cold Storage &amp; Freezer Racking</h3><div class="p-detail"><p>Corrosion-resistant racking built for low-temperature rooms.</p><ul><li>Galvanised / epoxy finish</li><li>Withstands sub-zero use</li><li>Custom bay sizes</li><li>Suits cold rooms and freezer stores</li><li>Allows cold air to circulate</li></ul></div></div></div>
     </article>
     <article class="p-card" tabindex="0" data-c="warehouse">
-      <div class="p-img"><img src="selective-warehouse-racking.jpg" data-fallback="https://images.pexels.com/photos/4483608/pexels-photo-4483608.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Selective Warehouse Racking" loading="lazy"><div class="p-over"><h3>Selective Warehouse Racking</h3><div class="p-detail"><p>Direct access to every pallet for fast stock handling.</p><ul><li>Forklift-friendly layout</li><li>Strong upright frames</li><li>Easy to expand</li></ul><a class="p-more" href="contact.html">Enquire now &#8594;</a></div></div></div>
+      <div class="p-img"><img src="selective-warehouse-racking.jpg" data-fallback="https://images.pexels.com/photos/4483608/pexels-photo-4483608.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Selective Warehouse Racking" loading="lazy"><div class="p-over"><h3>Selective Warehouse Racking</h3><div class="p-detail"><p>Direct access to every pallet for fast stock handling.</p><ul><li>Forklift-friendly layout</li><li>Strong upright frames</li><li>Easy to expand</li><li>One pallet can move without shifting others</li><li>Suits mixed product ranges</li></ul></div></div></div>
     </article>
     <article class="p-card" tabindex="0" data-c="warehouse">
-      <div class="p-img"><img src="heavy-duty-storage-rack.jpg" data-fallback="https://images.pexels.com/photos/8377802/pexels-photo-8377802.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Heavy Duty Storage Rack" loading="lazy"><div class="p-over"><h3>Heavy Duty Storage Rack</h3><div class="p-detail"><p>Industrial racks for bulky goods, parts and heavy inventory.</p><ul><li>High load rating</li><li>Reinforced steel beams</li><li>Long-lasting coating</li></ul><a class="p-more" href="contact.html">Enquire now &#8594;</a></div></div></div>
+      <div class="p-img"><img src="heavy-duty-storage-rack.jpg" data-fallback="https://images.pexels.com/photos/8377802/pexels-photo-8377802.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Heavy Duty Storage Rack" loading="lazy"><div class="p-over"><h3>Heavy Duty Storage Rack</h3><div class="p-detail"><p>Industrial racks for bulky goods, parts and heavy inventory.</p><ul><li>High load rating</li><li>Reinforced steel beams</li><li>Long-lasting coating</li><li>Holds cartons, spares and bulk items</li><li>Built around your floor space</li></ul></div></div></div>
     </article>
     <article class="p-card" tabindex="0" data-c="kitchen">
-      <div class="p-img"><img src="pro12.png" alt="Arabian Food Machinery" loading="lazy"><div class="p-over"><h3>Arabian Food Machinery</h3><div class="p-detail"><p>Commercial machines for shawarma, grill and Arabian kitchens.</p><ul><li>Stainless steel build</li><li>Gas / electric models</li><li>Built for daily heavy use</li></ul><a class="p-more" href="contact.html">Enquire now &#8594;</a></div></div></div>
+      <div class="p-img"><img src="pro12.png" alt="Arabian Food Machinery" loading="lazy"><div class="p-over"><h3>Arabian Food Machinery</h3><div class="p-detail"><p>Commercial machines for shawarma, grill and Arabian kitchens.</p><ul><li>Stainless steel build</li><li>Gas / electric models</li><li>Built for daily heavy use</li><li>Suits restaurants and takeaway outlets</li><li>Layout planned around your menu</li></ul></div></div></div>
     </article>
     <article class="p-card" tabindex="0" data-c="kitchen">
-      <div class="p-img"><img src="commercial-cooking-equipment-ss-worktables.jpg" data-fallback="https://images.pexels.com/photos/6375553/pexels-photo-6375553.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Commercial Cooking Equipment &amp; SS Worktables" loading="lazy"><div class="p-over"><h3>Commercial Cooking Equipment &amp; SS Worktables</h3><div class="p-detail"><p>Complete kitchen setups with durable stainless steel worktables.</p><ul><li>Ranges, fryers &amp; ovens</li><li>Custom SS fabrication</li><li>Easy-clean surfaces</li></ul><a class="p-more" href="contact.html">Enquire now &#8594;</a></div></div></div>
+      <div class="p-img"><img src="commercial-cooking-equipment-ss-worktables.jpg" data-fallback="https://images.pexels.com/photos/6375553/pexels-photo-6375553.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Commercial Cooking Equipment &amp; SS Worktables" loading="lazy"><div class="p-over"><h3>Commercial Cooking Equipment &amp; SS Worktables</h3><div class="p-detail"><p>Complete kitchen setups with durable stainless steel worktables.</p><ul><li>Ranges, fryers &amp; ovens</li><li>Custom SS fabrication</li><li>Easy-clean surfaces</li><li>Sized to fit your kitchen</li><li>Suits hotels, cafes and caterers</li></ul></div></div></div>
     </article>
     <article class="p-card" tabindex="0" data-c="kitchen">
-      <div class="p-img"><img src="pro14.png" alt="Fish &amp; Fresh Meat Display Counters" loading="lazy"><div class="p-over"><h3>Fish &amp; Fresh Meat Display Counters</h3><div class="p-detail"><p>Refrigerated counters that keep fish and meat fresh and attractive.</p><ul><li>Even cooling</li><li>Glass front display</li><li>Hygienic SS interior</li></ul><a class="p-more" href="contact.html">Enquire now &#8594;</a></div></div></div>
+      <div class="p-img"><img src="pro14.png" alt="Fish &amp; Fresh Meat Display Counters" loading="lazy"><div class="p-over"><h3>Fish &amp; Fresh Meat Display Counters</h3><div class="p-detail"><p>Refrigerated counters that keep fish and meat fresh and attractive.</p><ul><li>Even cooling</li><li>Glass front display</li><li>Hygienic SS interior</li><li>Suits fish stalls and butcher shops</li><li>Easy daily washdown</li></ul></div></div></div>
     </article>
     <article class="p-card" tabindex="0" data-c="kitchen">
-      <div class="p-img"><img src="bakery-display-counters-cooling-trolleys.jpg" data-fallback="https://images.pexels.com/photos/20634400/pexels-photo-20634400.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Bakery Display Counters &amp; Cooling Trolleys" loading="lazy"><div class="p-over"><h3>Bakery Display Counters &amp; Cooling Trolleys</h3><div class="p-detail"><p>Display counters and trolleys for cakes, breads and pastries.</p><ul><li>Glass showcase units</li><li>Multi-tray cooling trolleys</li><li>Custom shop sizes</li></ul><a class="p-more" href="contact.html">Enquire now &#8594;</a></div></div></div>
+      <div class="p-img"><img src="bakery-display-counters-cooling-trolleys.jpg" data-fallback="https://images.pexels.com/photos/20634400/pexels-photo-20634400.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Bakery Display Counters &amp; Cooling Trolleys" loading="lazy"><div class="p-over"><h3>Bakery Display Counters &amp; Cooling Trolleys</h3><div class="p-detail"><p>Display counters and trolleys for cakes, breads and pastries.</p><ul><li>Glass showcase units</li><li>Multi-tray cooling trolleys</li><li>Custom shop sizes</li><li>Keeps items fresh and on show</li><li>Suits bakeries and sweet shops</li></ul></div></div></div>
     </article>
     <article class="p-card" tabindex="0" data-c="kitchen">
-      <div class="p-img"><img src="retail-display-counter.jpg" data-fallback="https://images.pexels.com/photos/29380140/pexels-photo-29380140.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Retail Display Counter" loading="lazy"><div class="p-over"><h3>Retail Display Counter</h3><div class="p-detail"><p>Stylish counters for showcasing products at the point of sale.</p><ul><li>Glass &amp; wood finishes</li><li>Storage underneath</li><li>Made to your layout</li></ul><a class="p-more" href="contact.html">Enquire now &#8594;</a></div></div></div>
+      <div class="p-img"><img src="retail-display-counter.jpg" data-fallback="https://images.pexels.com/photos/29380140/pexels-photo-29380140.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Retail Display Counter" loading="lazy"><div class="p-over"><h3>Retail Display Counter</h3><div class="p-detail"><p>Stylish counters for showcasing products at the point of sale.</p><ul><li>Glass &amp; wood finishes</li><li>Storage underneath</li><li>Made to your layout</li><li>Fits showrooms and shop fronts</li><li>Choice of colours and finishes</li></ul></div></div></div>
     </article>
     <article class="p-card" tabindex="0" data-c="checkout">
-      <div class="p-img"><img src="pro17.png" alt="Smart Checkout &amp; Cash Billing Counters" loading="lazy"><div class="p-over"><h3>Smart Checkout &amp; Cash Billing Counters</h3><div class="p-detail"><p>Billing counters designed for fast, smooth checkout.</p><ul><li>POS &amp; scanner ready</li><li>Cash drawer space</li><li>Single or double lane</li></ul><a class="p-more" href="contact.html">Enquire now &#8594;</a></div></div></div>
+      <div class="p-img"><img src="pro17.png" alt="Smart Checkout &amp; Cash Billing Counters" loading="lazy"><div class="p-over"><h3>Smart Checkout &amp; Cash Billing Counters</h3><div class="p-detail"><p>Billing counters designed for fast, smooth checkout.</p><ul><li>POS &amp; scanner ready</li><li>Cash drawer space</li><li>Single or double lane</li><li>Tidy space for packing bags</li><li>Suits supermarkets and retail shops</li></ul></div></div></div>
     </article>
     <article class="p-card" tabindex="0" data-c="checkout">
-      <div class="p-img"><img src="shopping-trolleys-hand-baskets.jpg" data-fallback="https://images.pexels.com/photos/5498233/pexels-photo-5498233.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Shopping Trolleys &amp; Hand Baskets" loading="lazy"><div class="p-over"><h3>Shopping Trolleys &amp; Hand Baskets</h3><div class="p-detail"><p>Durable trolleys and baskets for comfortable shopping.</p><ul><li>Smooth-rolling wheels</li><li>Plastic &amp; metal baskets</li><li>Stackable designs</li></ul><a class="p-more" href="contact.html">Enquire now &#8594;</a></div></div></div>
+      <div class="p-img"><img src="shopping-trolleys-hand-baskets.jpg" data-fallback="https://images.pexels.com/photos/5498233/pexels-photo-5498233.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Shopping Trolleys &amp; Hand Baskets" loading="lazy"><div class="p-over"><h3>Shopping Trolleys &amp; Hand Baskets</h3><div class="p-detail"><p>Durable trolleys and baskets for comfortable shopping.</p><ul><li>Smooth-rolling wheels</li><li>Plastic &amp; metal baskets</li><li>Stackable designs</li><li>Choice of sizes</li><li>Suits supermarkets and hypermarkets</li></ul></div></div></div>
     </article>
     <article class="p-card" tabindex="0" data-c="checkout">
-      <div class="p-img"><img src="pro19.png" alt="Industrial Platform Loading Trolley" loading="lazy"><div class="p-over"><h3>Industrial Platform Loading Trolley</h3><div class="p-detail"><p>Strong platform trolleys for moving heavy loads easily.</p><ul><li>High weight capacity</li><li>Non-slip platform</li><li>Heavy-duty wheels</li></ul><a class="p-more" href="contact.html">Enquire now &#8594;</a></div></div></div>
+      <div class="p-img"><img src="pro19.png" alt="Industrial Platform Loading Trolley" loading="lazy"><div class="p-over"><h3>Industrial Platform Loading Trolley</h3><div class="p-detail"><p>Strong platform trolleys for moving heavy loads easily.</p><ul><li>High weight capacity</li><li>Non-slip platform</li><li>Heavy-duty wheels</li><li>Useful in godowns and stockrooms</li><li>Easy to push and steer</li></ul></div></div></div>
     </article>
     <article class="p-card" tabindex="0" data-c="checkout">
-      <div class="p-img"><img src="pro20.png" alt="Hanging Solutions &amp; Pegboard Accessories" loading="lazy"><div class="p-over"><h3>Hanging Solutions &amp; Pegboard Accessories</h3><div class="p-detail"><p>Hooks, pegboards and accessories for hanging merchandise.</p><ul><li>Hooks in many sizes</li><li>Slatwall &amp; pegboard</li><li>Easy to reconfigure</li></ul><a class="p-more" href="contact.html">Enquire now &#8594;</a></div></div></div>
+      <div class="p-img"><img src="pro20.png" alt="Hanging Solutions &amp; Pegboard Accessories" loading="lazy"><div class="p-over"><h3>Hanging Solutions &amp; Pegboard Accessories</h3><div class="p-detail"><p>Hooks, pegboards and accessories for hanging merchandise.</p><ul><li>Hooks in many sizes</li><li>Slatwall &amp; pegboard</li><li>Easy to reconfigure</li><li>Makes use of wall space</li><li>Keeps small items organised</li></ul></div></div></div>
     </article>
     <article class="p-card" tabindex="0" data-c="checkout">
-      <div class="p-img"><img src="pro21.png" alt="Store Entrance &amp; Safety Hardware" loading="lazy"><div class="p-over"><h3>Store Entrance &amp; Safety Hardware</h3><div class="p-detail"><p>Entrance gates, guards and safety fittings for stores.</p><ul><li>Turnstiles &amp; barriers</li><li>Security guards</li><li>Durable finish</li></ul><a class="p-more" href="contact.html">Enquire now &#8594;</a></div></div></div>
+      <div class="p-img"><img src="pro21.png" alt="Store Entrance &amp; Safety Hardware" loading="lazy"><div class="p-over"><h3>Store Entrance &amp; Safety Hardware</h3><div class="p-detail"><p>Entrance gates, guards and safety fittings for stores.</p><ul><li>Turnstiles &amp; barriers</li><li>Security guards</li><li>Durable finish</li><li>Guides customer entry and exit</li><li>Helps protect walls and displays</li></ul></div></div></div>
     </article>
     <article class="p-card" tabindex="0" data-c="checkout">
-      <div class="p-img"><img src="pro22.png" alt="Thrass &amp; Commercial Weighing Scales" loading="lazy"><div class="p-over"><h3>Thrass &amp; Commercial Weighing Scales</h3><div class="p-detail"><p>Accurate digital scales for shops, markets and counters.</p><ul><li>Precise digital display</li><li>Various capacities</li><li>Retail &amp; bench models</li></ul><a class="p-more" href="contact.html">Enquire now &#8594;</a></div></div></div>
+      <div class="p-img"><img src="pro22.png" alt="Thrass &amp; Commercial Weighing Scales" loading="lazy"><div class="p-over"><h3>Thrass &amp; Commercial Weighing Scales</h3><div class="p-detail"><p>Accurate digital scales for shops, markets and counters.</p><ul><li>Precise digital display</li><li>Various capacities</li><li>Retail &amp; bench models</li><li>Easy to read for staff and customers</li><li>Suits fruit, vegetable and grocery counters</li></ul></div></div></div>
     </article>
   </div>
 </section>
@@ -573,6 +644,38 @@
     tabs.forEach(t=>{t.classList.toggle('on',t===b);t.setAttribute('aria-pressed',t===b);});
     cards.forEach(c=>{c.hidden=b.dataset.f!=='all'&&c.dataset.c!==b.dataset.f;arm(c);});
   }));
+})();
+</script>
+<script>
+(function(){
+  const els=document.querySelectorAll('.side-head,.tabs');
+  if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return;}
+  const io=new IntersectionObserver(es=>es.forEach(en=>{
+    if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}
+  }),{threshold:.2});
+  els.forEach(e=>io.observe(e));
+})();
+</script>
+<dialog class="sup" id="sup" aria-labelledby="supTitle"></dialog>
+<script>
+(function(){
+  const data=[[["Wall Units", "Single-sided bays for the perimeter"], ["Centre Gondolas", "Double-sided bays for aisles"], ["End Caps", "Promotional displays at aisle ends"], ["Accessories", "Hooks, baskets and price strips"]], [["Tiered Stands", "Slanted levels for clear viewing"], ["Crates", "Removable trays for easy refilling"], ["Price Holders", "Labels for each section"], ["Island Displays", "Stands shoppers can walk around"]], [["Gravity Bins", "Stock flows down as it is sold"], ["Scoop Bins", "Open-lid bins for loose items"], ["Wall Modules", "Stacked rows to save floor space"], ["Labels", "Name and price for each bin"]], [["Hanging Rails", "For shirts, dresses and suits"], ["Wall Bars", "Adjustable arms and shelves"], ["Shoe Shelves", "Angled footwear display"], ["Display Tables", "For folded garments"]], [["Medicine Shelves", "Narrow tiers for small packs"], ["Storage Cabinets", "Closed units for supplies"], ["Counter Units", "For dispensing and billing"], ["Adjustable Levels", "Shelves reset as stock changes"]], [["Book Shelves", "Flat and angled levels"], ["Island Units", "Two-sided browsing"], ["Stationery Hooks", "For pens and small packs"], ["Gift Displays", "Tables for seasonal items"]], [["Upright Frames", "Support each pallet bay"], ["Beam Levels", "Set to your pallet height"], ["Double-Deep Bays", "Two pallets deep to save aisles"], ["Safety Accessories", "Column guards and stoppers"]], [["Angle Uprights", "Bolted shelving for flexibility"], ["Boltless Frames", "Tool-light assembly"], ["Shelf Panels", "Metal or board decks"], ["Add-on Bays", "Extend as you grow"]], [["Cold-Room Frames", "Coated against moisture"], ["Pallet Levels", "For frozen bulk stock"], ["Shelf Decks", "Open design for air circulation"], ["Layout Planning", "Fitted to your room size"]], [["Upright Frames", "Sturdy supports for each bay"], ["Load Beams", "Adjustable pallet levels"], ["Row Spacers", "Keep back-to-back rows aligned"], ["Column Guards", "Protection from forklift knocks"]], [["Heavy Beams", "Built for bulky goods"], ["Shelf Decks", "For loose parts and cartons"], ["Bracing", "Added stability for tall racks"], ["Coating", "Protects against wear"]], [["Shawarma Machines", "Gas or electric burners"], ["Grills", "For kebabs and chicken"], ["Griddles", "Flat cooking surfaces"], ["Preparation Counters", "Stainless steel work areas"]], [["Cooking Ranges", "Multi-burner stoves"], ["Fryers & Ovens", "For daily batch cooking"], ["Sinks", "Washing and prep stations"], ["Worktables", "Made to your kitchen size"]], [["Fish Counters", "Iced display with drainage"], ["Meat Chillers", "Refrigerated glass cases"], ["Cutting Tables", "Hygienic preparation area"], ["Storage", "Space below for stock"]], [["Cake Showcases", "Chilled glass display"], ["Snack Warmers", "Heated counter cases"], ["Cooling Trolleys", "Multi-tray racks on wheels"], ["Bread Shelves", "Tiered display"]], [["Glass Showcases", "Products visible from the front"], ["Cash Area", "Drawer and billing space"], ["Storage", "Shelves and drawers behind"], ["Finishes", "Matched to your interior"]], [["Billing Counters", "Single or double lane"], ["Conveyor Options", "For high-volume stores"], ["Scanner & POS Space", "Planned cable routes"], ["Bagging Area", "Room to pack purchases"]], [["Shopping Trolleys", "For large purchases"], ["Hand Baskets", "For quick shoppers"], ["Basket Stands", "Neat stacking at the entrance"], ["Wheels", "Smooth movement in aisles"]], [["Platform Deck", "Non-slip loading surface"], ["Handles", "Easy push and pull"], ["Castors", "Fixed and swivel wheels"], ["Sizes", "Matched to your loads"]], [["Peg Hooks", "Single and double prong"], ["Slatwall Panels", "Flexible wall display"], ["Pegboards", "For tools and small goods"], ["Label Holders", "Price tags on hooks"]], [["Entry Gates", "One-way customer access"], ["Turnstiles", "Controlled entry"], ["Guard Rails", "Protect walls and fixtures"], ["Security Barriers", "Guide movement at exits"]], [["Counter Scales", "For shop billing"], ["Platform Scales", "For sacks and bulk goods"], ["Label Scales", "Print weight and price"], ["Capacity Options", "Chosen for your items"]]];
+  const dlg=document.getElementById('sup');
+  document.querySelectorAll('.p-card').forEach((card,i)=>{
+    const title=card.querySelector('h3').textContent;
+    const btn=document.createElement('button');
+    btn.type='button';btn.className='p-view p-more';btn.textContent='View details';
+    card.querySelector('.p-detail').append(btn);
+    btn.addEventListener('click',()=>{
+      dlg.innerHTML='<button type="button" class="sup-x" aria-label="Close">&times;</button><h3 id="supTitle"></h3><small>What We Supply &amp; Install</small><div class="sup-grid">'+
+        data[i].map(([n,d])=>'<div class="sup-item"><b>'+n+'</b><span>'+d+'</span></div>').join('')+
+        '</div><h4>Supporting Turnkey Services</h4><ul><li>3D store design &amp; CAD layout planning</li><li>Equipment procurement &amp; sourcing</li><li>Business consultation &amp; retail operations guidance</li></ul><a href="contact.html">Enquire now</a>';
+      dlg.querySelector('h3').textContent=title;
+      dlg.querySelector('.sup-x').onclick=()=>dlg.close();
+      dlg.showModal();dlg.scrollTop=0;
+    });
+  });
+  dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
 })();
 </script>
 </body>

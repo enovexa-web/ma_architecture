@@ -337,6 +337,77 @@
     .tabs button{white-space:normal;min-width:0;min-height:52px;padding:10px 8px;font-size:11px;line-height:1.5;border-radius:4px}
     
   }
+  /* ---------- 2 CARDS PER ROW, TEXT BELOW IMAGE ---------- */
+  .tabs{flex-wrap:wrap}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:1400px}
+  .p-card{background:#fff;border:1px solid #e6e6e6}
+  .p-img{aspect-ratio:auto;background:none;overflow:visible}
+  .p-img img{aspect-ratio:4/3;height:auto;background:#d5d5d5}
+  .p-card:hover .p-img img,.p-card:focus-within .p-img img{transform:none}
+  .p-over,.p-card:hover .p-over,.p-card:focus-within .p-over{position:static;background:none;color:#232323;padding:22px 24px 26px}
+  .p-detail,.p-card:hover .p-detail,.p-card:focus-within .p-detail{max-height:none;opacity:1;margin-top:12px}
+  .p-detail p{color:#555}
+  .p-detail li{color:#555;font-size:14px}
+  .p-more{color:#8a6238;border-color:#8a6238}
+  .p-more:hover{color:#232323;border-color:#232323}
+  @media(max-width:600px){
+    .catalog{padding-left:10px;padding-right:10px}
+    .grid{gap:10px}
+    .p-over,.p-card:hover .p-over,.p-card:focus-within .p-over{padding:12px 10px 16px}
+    .p-over h3{font-size:12px;letter-spacing:.04em;overflow-wrap:break-word}
+    .p-detail p{font-size:11px;line-height:1.6}
+    .p-detail ul{margin:8px 0 12px}
+    .p-detail li{font-size:11px;line-height:1.6;padding-left:11px;margin-bottom:3px}
+    .p-detail li::before{width:6px}
+    .p-more{font-size:10px;letter-spacing:.1em}
+  }
+  /* ---------- PC: MORE DETAILS SLIDE UP ON HOVER ---------- */
+  @media(hover:hover) and (min-width:861px){
+    .p-card{background:#222;border:0}
+    .p-img{aspect-ratio:4/3;overflow:hidden}
+    .p-img img{aspect-ratio:auto;height:100%}
+    .p-card:hover .p-img img,.p-card:focus-within .p-img img{transform:scale(1.07)}
+    .p-over,.p-card:hover .p-over,.p-card:focus-within .p-over{position:absolute;color:#fff;padding:70px 28px 24px;background:linear-gradient(transparent,rgba(0,0,0,.85) 60%)}
+    .p-card:hover .p-over,.p-card:focus-within .p-over{background:linear-gradient(transparent,rgba(12,12,12,.94) 20%)}
+    .p-detail{max-height:0;opacity:0;margin-top:0}
+    .p-card:hover .p-detail,.p-card:focus-within .p-detail{max-height:420px;opacity:1;margin-top:10px}
+    .p-detail p{color:#eee}
+    .p-detail ul{margin:8px 0 12px}
+    .p-detail li{color:#ddd;font-size:13px;line-height:1.7}
+    .p-more{color:#c9a27a;border-color:#c9a27a}
+    .p-more:hover{color:#fff;border-color:#fff}
+  }
+  @media(hover:hover) and (min-width:861px) and (max-width:1200px){.p-img{aspect-ratio:4/4.6}}
+
+  /* ---------- FADE UP ---------- */
+  @keyframes cardUp{from{opacity:0;transform:translateY(80px)}to{opacity:1;transform:none}}
+  .p-card.fade-up{animation-duration:1.1s}
+  .side-head,.tabs{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+  .side-head.in,.tabs.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){.side-head,.tabs{opacity:1;transform:none;transition:none}}
+  /* ---------- PC: HEADING + SENTENCE FIRST, REST ON HOVER ---------- */
+  @media(hover:hover) and (min-width:861px){
+    .p-detail,.p-card:hover .p-detail,.p-card:focus-within .p-detail{max-height:none;opacity:1;margin-top:10px;overflow:visible}
+    .p-detail ul,.p-detail .p-more{display:block;width:fit-content;max-height:0;opacity:0;overflow:hidden;margin:0;padding-bottom:0;border-bottom-width:0;transition:max-height .6s cubic-bezier(.2,.7,.2,1),opacity .5s,margin .5s}
+    .p-card:hover .p-detail ul,.p-card:focus-within .p-detail ul{max-height:260px;opacity:1;margin:8px 0 12px}
+    .p-card:hover .p-detail .p-more,.p-card:focus-within .p-detail .p-more{max-height:40px;opacity:1;padding-bottom:3px;border-bottom-width:1px}
+  }
+  /* ---------- DETAILS POPUP ---------- */
+  .p-view{font:inherit;font-size:12px;letter-spacing:.18em;text-transform:uppercase;background:none;border:0;border-bottom:1px solid currentColor;color:inherit;padding:0 0 3px;margin-right:20px;cursor:pointer}
+  .sup{width:min(820px,calc(100% - 24px));max-height:88vh;margin:auto;border:0;border-radius:8px;padding:34px 30px;color:#232323;background:#fff;overflow-y:auto}
+  .sup[open]{animation:cardUp .5s cubic-bezier(.2,.7,.2,1)}
+  .sup::backdrop{background:rgba(0,0,0,.65)}
+  .sup-x{float:right;font-size:28px;line-height:1;background:none;border:0;cursor:pointer;color:#232323}
+  .sup h3{font-family:'Oswald',sans-serif;font-weight:300;font-size:26px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+  .sup small{display:block;font-size:13px;color:#8a6238;margin-bottom:22px}
+  .sup-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .sup-item{border:1px solid #e6e6e6;border-left:3px solid #8a6238;padding:14px 16px}
+  .sup-item b{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
+  .sup-item span{font-size:13px;line-height:1.6;color:#555}
+  .sup h4{margin:26px 0 10px;font-size:14px;letter-spacing:.1em;text-transform:uppercase}
+  .sup ul{padding-left:18px;font-size:13px;line-height:2;color:#555}
+  .sup a{display:inline-block;margin-top:22px;padding:13px 30px;background:#111;color:#fff;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+  @media(max-width:600px){.sup{padding:24px 16px}.sup-grid{grid-template-columns:1fr}.sup h3{font-size:20px}.p-view{font-size:10px;letter-spacing:.1em;margin:0 10px 8px 0}}
 </style>
 </head>
 <body>
@@ -388,37 +459,37 @@
   </div>
   <div class="grid">
     <article class="p-card" tabindex="0" data-c="retail">
-      <div class="p-img"><img src="https://images.pexels.com/photos/27677152/pexels-photo-27677152.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Modern shopping mall atrium with glass roof" loading="lazy"><div class="p-over"><h3>Malls &amp; Shopping Centres</h3><div class="p-detail"><p>Turnkey fit-out for anchor stores, kiosks and retail units inside malls.</p><ul><li>Shopfront &amp; interior fit-out</li><li>Display fixtures &amp; lighting</li><li>Layouts planned for footfall</li></ul><a class="p-more" href="contact.html">Enquire now &#8594;</a></div></div></div>
+      <div class="p-img"><img src="https://images.pexels.com/photos/27677152/pexels-photo-27677152.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Modern shopping mall atrium with glass roof" loading="lazy"><div class="p-over"><h3>Malls &amp; Shopping Centres</h3><div class="p-detail"><p>Turnkey fit-out for anchor stores, kiosks and retail units inside malls.</p><ul><li>Shopfront &amp; interior fit-out</li><li>Display fixtures &amp; lighting</li><li>Layouts planned for footfall</li><li>Branding &amp; signage zones</li><li>Coordinated work within mall guidelines</li></ul></div></div></div>
     </article>
     <article class="p-card" tabindex="0" data-c="retail">
-      <div class="p-img"><img src="https://images.pexels.com/photos/1366594/pexels-photo-1366594.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Supermarket aisle with stocked shelves" loading="lazy"><div class="p-over"><h3>Hypermarkets &amp; Supermarkets</h3><div class="p-detail"><p>Display, refrigeration and checkout planned for high-volume stores.</p><ul><li>Gondola &amp; wall racking</li><li>Chillers &amp; freezers</li><li>Billing &amp; checkout counters</li></ul><a class="p-more" href="contact.html">Enquire now &#8594;</a></div></div></div>
+      <div class="p-img"><img src="https://images.pexels.com/photos/1366594/pexels-photo-1366594.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Supermarket aisle with stocked shelves" loading="lazy"><div class="p-over"><h3>Hypermarkets &amp; Supermarkets</h3><div class="p-detail"><p>Display, refrigeration and checkout planned for high-volume stores.</p><ul><li>Gondola &amp; wall racking</li><li>Chillers &amp; freezers</li><li>Billing &amp; checkout counters</li><li>Aisle &amp; category planning</li><li>Trolley and basket bays</li></ul></div></div></div>
     </article>
     <article class="p-card" tabindex="0" data-c="retail">
-      <div class="p-img"><img src="https://images.pexels.com/photos/28460533/pexels-photo-28460533.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Colourful textiles on display in a retail aisle" loading="lazy"><div class="p-over"><h3>Textile, Fashion &amp; Footwear Showrooms</h3><div class="p-detail"><p>Showroom interiors and displays that show off garments and shoes.</p><ul><li>Hanging rails &amp; wall bars</li><li>Shoe &amp; shelf displays</li><li>Feature lighting &amp; trial rooms</li></ul><a class="p-more" href="contact.html">Enquire now &#8594;</a></div></div></div>
+      <div class="p-img"><img src="https://images.pexels.com/photos/28460533/pexels-photo-28460533.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Colourful textiles on display in a retail aisle" loading="lazy"><div class="p-over"><h3>Textile, Fashion &amp; Footwear Showrooms</h3><div class="p-detail"><p>Showroom interiors and displays that show off garments and shoes.</p><ul><li>Hanging rails &amp; wall bars</li><li>Shoe &amp; shelf displays</li><li>Feature lighting &amp; trial rooms</li><li>Mannequin &amp; window displays</li><li>Billing and storage areas</li></ul></div></div></div>
     </article>
     <article class="p-card" tabindex="0" data-c="retail">
-      <div class="p-img"><img src="https://images.pexels.com/photos/33812025/pexels-photo-33812025.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Modern medical reception area with wood panelling" loading="lazy"><div class="p-over"><h3>Hospital &amp; Clinic</h3><div class="p-detail"><p>Calm, easy-to-clean spaces planned around patients and staff.</p><ul><li>Reception &amp; waiting areas</li><li>Patient rooms &amp; suites</li><li>Medical shelving &amp; storage</li></ul><a class="p-more" href="contact.html">Enquire now &#8594;</a></div></div></div>
+      <div class="p-img"><img src="https://images.pexels.com/photos/33812025/pexels-photo-33812025.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Modern medical reception area with wood panelling" loading="lazy"><div class="p-over"><h3>Hospital &amp; Clinic</h3><div class="p-detail"><p>Calm, easy-to-clean spaces planned around patients and staff.</p><ul><li>Reception &amp; waiting areas</li><li>Patient rooms &amp; suites</li><li>Medical shelving &amp; storage</li><li>Easy-to-clean surfaces</li><li>Clear, patient-friendly movement</li></ul></div></div></div>
     </article>
     <article class="p-card" tabindex="0" data-c="retail">
-      <div class="p-img"><img src="https://images.pexels.com/photos/34149049/pexels-photo-34149049.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Bookstore interior with lit shelves" loading="lazy"><div class="p-over"><h3>Bookstores &amp; Stationery Stores</h3><div class="p-detail"><p>Warm, easy-to-browse layouts for books, stationery and gifts.</p><ul><li>Angled book shelving</li><li>Island &amp; wall units</li><li>Billing counters</li></ul><a class="p-more" href="contact.html">Enquire now &#8594;</a></div></div></div>
+      <div class="p-img"><img src="https://images.pexels.com/photos/34149049/pexels-photo-34149049.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Bookstore interior with lit shelves" loading="lazy"><div class="p-over"><h3>Bookstores &amp; Stationery Stores</h3><div class="p-detail"><p>Warm, easy-to-browse layouts for books, stationery and gifts.</p><ul><li>Angled book shelving</li><li>Island &amp; wall units</li><li>Billing counters</li><li>Stationery &amp; gift displays</li><li>Reading or browsing corners</li></ul></div></div></div>
     </article>
     <article class="p-card" tabindex="0" data-c="retail">
-      <div class="p-img"><img src="https://images.pexels.com/photos/11396009/pexels-photo-11396009.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Computer store with desktops on display tables" loading="lazy"><div class="p-over"><h3>Computer &amp; Electronics Stores</h3><div class="p-detail"><p>Counters and layouts that present devices clearly and securely.</p><ul><li>Demo tables &amp; wall displays</li><li>Secure storage racks</li><li>Lighting &amp; power planning</li></ul><a class="p-more" href="contact.html">Enquire now &#8594;</a></div></div></div>
+      <div class="p-img"><img src="https://images.pexels.com/photos/11396009/pexels-photo-11396009.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Computer store with desktops on display tables" loading="lazy"><div class="p-over"><h3>Computer &amp; Electronics Stores</h3><div class="p-detail"><p>Counters and layouts that present devices clearly and securely.</p><ul><li>Demo tables &amp; wall displays</li><li>Secure storage racks</li><li>Lighting &amp; power planning</li><li>Product experience zones</li><li>Neat cable management</li></ul></div></div></div>
     </article>
     <article class="p-card" tabindex="0" data-c="food">
-      <div class="p-img"><img src="https://images.pexels.com/photos/28687366/pexels-photo-28687366.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Fresh seafood on ice at a market counter" loading="lazy"><div class="p-over"><h3>Fresh Produce, Meat &amp; Fish Markets</h3><div class="p-detail"><p>Refrigerated counters and hygienic displays that keep stock fresh.</p><ul><li>Chilled display counters</li><li>Stainless steel worktables</li><li>Produce racks &amp; crates</li></ul><a class="p-more" href="contact.html">Enquire now &#8594;</a></div></div></div>
+      <div class="p-img"><img src="https://images.pexels.com/photos/28687366/pexels-photo-28687366.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Fresh seafood on ice at a market counter" loading="lazy"><div class="p-over"><h3>Fresh Produce, Meat &amp; Fish Markets</h3><div class="p-detail"><p>Refrigerated counters and hygienic displays that keep stock fresh.</p><ul><li>Chilled display counters</li><li>Stainless steel worktables</li><li>Produce racks &amp; crates</li><li>Easy-drain, washable layouts</li><li>Separate zones for fish, meat and produce</li></ul></div></div></div>
     </article>
     <article class="p-card" tabindex="0" data-c="food">
-      <div class="p-img"><img src="https://images.pexels.com/photos/26729401/pexels-photo-26729401.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Modern restaurant interior" loading="lazy"><div class="p-over"><h3>Restaurants, Hotels &amp; Cafes (HORECA)</h3><div class="p-detail"><p>Interiors, kitchens and service counters for hospitality spaces.</p><ul><li>Dining &amp; lounge interiors</li><li>Commercial kitchen setup</li><li>Service &amp; bar counters</li></ul><a class="p-more" href="contact.html">Enquire now &#8594;</a></div></div></div>
+      <div class="p-img"><img src="https://images.pexels.com/photos/26729401/pexels-photo-26729401.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Modern restaurant interior" loading="lazy"><div class="p-over"><h3>Restaurants, Hotels &amp; Cafes (HORECA)</h3><div class="p-detail"><p>Interiors, kitchens and service counters for hospitality spaces.</p><ul><li>Dining &amp; lounge interiors</li><li>Commercial kitchen setup</li><li>Service &amp; bar counters</li><li>Kitchen exhaust planning</li><li>Smooth flow from kitchen to table</li></ul></div></div></div>
     </article>
     <article class="p-card" tabindex="0" data-c="food">
-      <div class="p-img"><img src="https://images.pexels.com/photos/5779826/pexels-photo-5779826.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Chef preparing shawarma and kebabs in a commercial kitchen" loading="lazy"><div class="p-over"><h3>Arabian &amp; Fast Food Chains</h3><div class="p-detail"><p>Kitchen layouts and machinery for high-volume quick-service outlets.</p><ul><li>Shawarma &amp; grill equipment</li><li>SS worktables &amp; hoods</li><li>Counter &amp; seating fit-out</li></ul><a class="p-more" href="contact.html">Enquire now &#8594;</a></div></div></div>
+      <div class="p-img"><img src="https://images.pexels.com/photos/5779826/pexels-photo-5779826.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Chef preparing shawarma and kebabs in a commercial kitchen" loading="lazy"><div class="p-over"><h3>Arabian &amp; Fast Food Chains</h3><div class="p-detail"><p>Kitchen layouts and machinery for high-volume quick-service outlets.</p><ul><li>Shawarma &amp; grill equipment</li><li>SS worktables &amp; hoods</li><li>Counter &amp; seating fit-out</li><li>Quick-order counter layout</li><li>Space-saving kitchen design</li></ul></div></div></div>
     </article>
     <article class="p-card" tabindex="0" data-c="food">
-      <div class="p-img"><img src="https://images.pexels.com/photos/20634400/pexels-photo-20634400.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Bakery display counter" loading="lazy"><div class="p-over"><h3>Bakeries &amp; Confectioneries</h3><div class="p-detail"><p>Display counters and cooling equipment for cakes, breads and pastries.</p><ul><li>Glass showcase counters</li><li>Cooling trolleys</li><li>Custom shop interiors</li></ul><a class="p-more" href="contact.html">Enquire now &#8594;</a></div></div></div>
+      <div class="p-img"><img src="https://images.pexels.com/photos/20634400/pexels-photo-20634400.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Bakery display counter" loading="lazy"><div class="p-over"><h3>Bakeries &amp; Confectioneries</h3><div class="p-detail"><p>Display counters and cooling equipment for cakes, breads and pastries.</p><ul><li>Glass showcase counters</li><li>Cooling trolleys</li><li>Custom shop interiors</li><li>Bread &amp; pastry racks</li><li>Attractive front-of-shop display</li></ul></div></div></div>
     </article>
     <article class="p-card" tabindex="0" data-c="industrial">
-      <div class="p-img"><img src="https://images.pexels.com/photos/4483610/pexels-photo-4483610.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Warehouse pallet racking" loading="lazy"><div class="p-over"><h3>Industrial Warehouses &amp; Logistics Stockrooms</h3><div class="p-detail"><p>Racking and storage planned for fast, safe handling of stock.</p><ul><li>Pallet &amp; selective racking</li><li>Slotted angle &amp; boltless racks</li><li>Layout &amp; load planning</li></ul><a class="p-more" href="contact.html">Enquire now &#8594;</a></div></div></div>
+      <div class="p-img"><img src="https://images.pexels.com/photos/4483610/pexels-photo-4483610.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Warehouse pallet racking" loading="lazy"><div class="p-over"><h3>Industrial Warehouses &amp; Logistics Stockrooms</h3><div class="p-detail"><p>Racking and storage planned for fast, safe handling of stock.</p><ul><li>Pallet &amp; selective racking</li><li>Slotted angle &amp; boltless racks</li><li>Layout &amp; load planning</li><li>Clear aisles for trolleys and forklifts</li><li>Racks labelled for easy picking</li></ul></div></div></div>
     </article>
   </div>
 </section>
@@ -536,6 +607,38 @@
     tabs.forEach(t=>{t.classList.toggle('on',t===b);t.setAttribute('aria-pressed',t===b);});
     cards.forEach(c=>{c.hidden=b.dataset.f!=='all'&&c.dataset.c!==b.dataset.f;arm(c);});
   }));
+})();
+</script>
+<script>
+(function(){
+  const els=document.querySelectorAll('.side-head,.tabs');
+  if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return;}
+  const io=new IntersectionObserver(es=>es.forEach(en=>{
+    if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}
+  }),{threshold:.2});
+  els.forEach(e=>io.observe(e));
+})();
+</script>
+<dialog class="sup" id="sup" aria-labelledby="supTitle"></dialog>
+<script>
+(function(){
+  const data=[[["Anchor Store Fit-out", "Complete interiors for large tenant spaces"], ["Kiosks & Islands", "Compact selling units for atriums and walkways"], ["Shopfronts & Glazing", "Entrances that draw shoppers in"], ["Display Fixtures", "Racks and tables suited to each tenant"], ["Lighting Design", "Ambient and accent lighting for merchandise"], ["Signage Zones", "Planned space for branding and wayfinding"]], [["Gondola Racking", "Double-sided shelving for centre aisles"], ["Wall Shelving", "Full-height units along the perimeter"], ["Chillers & Freezers", "Cold display for dairy, drinks and frozen food"], ["Fresh Produce Racks", "Tiered stands for fruit and vegetables"], ["Checkout Counters", "Billing lanes built for busy hours"], ["Trolleys & Baskets", "Sized to your aisle widths"]], [["Garment Rails", "Wall and floor rails for hanging stock"], ["Folding Tables", "Display tables for folded clothing"], ["Shoe Displays", "Stepped and wall-mounted footwear shelves"], ["Mannequin Platforms", "Raised display areas for featured looks"], ["Trial Rooms", "Private rooms with mirrors and lighting"], ["Billing Counters", "Counters with packing and storage space"]], [["Reception Desks", "A clear first point of contact"], ["Waiting Areas", "Comfortable seating for patients and families"], ["Consultation Rooms", "Planned for privacy and easy movement"], ["Pharmacy Shelving", "Organised storage for medicines"], ["Patient Rooms", "Room layouts, furniture and storage for patients"], ["Utility Storage", "Cabinets for supplies and records"], ["Washable Finishes", "Surfaces chosen for easy cleaning"]], [["Wall Bookshelves", "Tall shelving that makes use of height"], ["Island Units", "Low units that keep sightlines open"], ["Angled Displays", "Face-out shelves for new titles"], ["Stationery Fixtures", "Hooks and trays for small items"], ["Reading Corners", "Seating for browsing customers"], ["Billing Counters", "Compact counters with gift-wrap space"]], [["Demo Tables", "Hands-on display for laptops and devices"], ["Wall Displays", "Screens and accessories shown at eye level"], ["Secure Showcases", "Lockable glass units for high-value items"], ["Accessory Racks", "Pegboards and hooks for small goods"], ["Display Lighting", "Accent lighting for showcases and display walls"], ["Power & Cabling", "Concealed wiring to every display"], ["Service Counter", "A desk for billing and support"]], [["Fish Counters", "Iced and chilled display with drainage"], ["Meat Display Chillers", "Glass-front refrigerated counters"], ["Cutting Worktables", "Stainless steel preparation surfaces"], ["Produce Racks", "Tiered crates for vegetables and fruit"], ["Cold Storage", "Space for keeping back stock fresh"], ["Weighing Stations", "Scales placed at each counter"]], [["Dining Interiors", "Seating layouts and finishes for guests"], ["Commercial Kitchen", "Ranges, fryers and ovens"], ["Exhaust Hoods", "Ventilation planned over cooking lines"], ["SS Worktables", "Durable preparation surfaces"], ["Service & Bar Counters", "Built to your service style"], ["Cold Equipment", "Refrigerators and freezers for storage"]], [["Shawarma Machines", "Vertical grills for high volume"], ["Charcoal & Gas Grills", "For kebabs and grilled chicken"], ["Fryers", "For fast, consistent batches"], ["SS Preparation Tables", "Easy-clean work surfaces"], ["Order Counters", "Quick ordering and pick-up"], ["Seating", "Compact tables and booths"]], [["Cake Display Chillers", "Glass showcases that keep cakes fresh"], ["Heated Snack Displays", "Warm cases for puffs and snacks"], ["Bread Racks", "Tiered shelving for loaves and buns"], ["Cooling Trolleys", "Multi-tray mobile racks"], ["Confectionery Jars", "Dispensers for cookies and sweets"], ["Cafe Seating", "Small tables for eat-in customers"]], [["Pallet Racking", "Beam-level storage for heavy loads"], ["Slotted Angle Racks", "Flexible shelving for cartons"], ["Boltless Racks", "Quick to assemble and adjust"], ["Platform Trolleys", "For moving goods around the floor"], ["Aisle Planning", "Widths set for your handling equipment"], ["Rack Labelling", "Clear bay marking for faster picking"]]];
+  const dlg=document.getElementById('sup');
+  document.querySelectorAll('.p-card').forEach((card,i)=>{
+    const title=card.querySelector('h3').textContent;
+    const btn=document.createElement('button');
+    btn.type='button';btn.className='p-view p-more';btn.textContent='View details';
+    card.querySelector('.p-detail').append(btn);
+    btn.addEventListener('click',()=>{
+      dlg.innerHTML='<button type="button" class="sup-x" aria-label="Close">&times;</button><h3 id="supTitle"></h3><small>What We Supply &amp; Install</small><div class="sup-grid">'+
+        data[i].map(([n,d])=>'<div class="sup-item"><b>'+n+'</b><span>'+d+'</span></div>').join('')+
+        '</div><h4>Supporting Turnkey Services</h4><ul><li>3D store design &amp; CAD layout planning</li><li>Equipment procurement &amp; sourcing</li><li>Business consultation &amp; retail operations guidance</li></ul><a href="contact.html">Enquire now</a>';
+      dlg.querySelector('h3').textContent=title;
+      dlg.querySelector('.sup-x').onclick=()=>dlg.close();
+      dlg.showModal();dlg.scrollTop=0;
+    });
+  });
+  dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
 })();
 </script>
 </body>
