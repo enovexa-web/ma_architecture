@@ -664,6 +664,41 @@
   .turnkey p{color:rgba(255,255,255,.85)}
   .tk-main,.tk-links a{color:#fff;border-color:rgba(255,255,255,.45);background:rgba(0,0,0,.18);backdrop-filter:blur(2px)}
   @media(max-width:900px){.turnkey{padding:80px 7% 90px;background:linear-gradient(rgba(18,14,10,.72),rgba(18,14,10,.82)),url("whole-project-bg.png") center/cover no-repeat}}
+
+  /* ---------- HOW A PROJECT RUNS ---------- */
+  .process{position:relative;overflow:hidden;color:#fff;padding:110px 6% 120px;background:linear-gradient(rgba(16,13,10,.86),rgba(16,13,10,.92)),url("process-bg.webp") center/cover no-repeat #1a1510}
+  .pr-inner{max-width:1600px;margin:0 auto}
+  .pr-head{display:grid;grid-template-columns:1.1fr 1fr;gap:70px;align-items:center;margin-bottom:64px}
+  .process h2{font-family:'Oswald',sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(30px,3.6vw,56px);letter-spacing:.08em;line-height:1.25;margin-bottom:18px}
+  .process h2 span{color:#e0b98a}
+  .pr-lead{font-family:'Oswald',sans-serif;font-weight:300;font-size:clamp(19px,1.7vw,26px);letter-spacing:.04em;line-height:1.5;margin-bottom:16px}
+  .pr-intro,.pr-steps p{font-family:'Didact Gothic','Poppins',sans-serif;line-height:1.75;color:rgba(255,255,255,.78)}
+  .pr-intro{font-size:clamp(16px,1.2vw,18px)}
+  .pr-head img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:6px}
+  .pr-steps{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .pr-steps li{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-top:2px solid #e0b98a;border-radius:6px;padding:30px 28px}
+  .pr-steps small{font-family:'Oswald',sans-serif;font-weight:300;letter-spacing:.3em;font-size:13px;color:#e0b98a}
+  .pr-steps h3{font-family:'Oswald',sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.08em;font-size:clamp(18px,1.5vw,22px);line-height:1.35;margin:8px 0 12px}
+  .pr-steps p{font-size:clamp(14px,1.05vw,16px)}
+
+  /* process animation: copy and cards rise, image slides in from the right */
+  .pr-head>div,.pr-steps li{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+  .pr-head img{opacity:0;transform:translateX(160px);transition:opacity 1.1s ease .15s,transform 1.2s cubic-bezier(.2,.7,.2,1) .15s}
+  .process .in{opacity:1;transform:none}
+  .pr-steps li:nth-child(3n+2){transition-delay:.15s}
+  .pr-steps li:nth-child(3n){transition-delay:.3s}
+  @media(max-width:1000px){.pr-steps{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:900px){.process{padding:80px 7% 90px}.pr-head{grid-template-columns:1fr;gap:36px;margin-bottom:44px}}
+  @media(max-width:600px){.pr-steps{grid-template-columns:1fr}.pr-steps li:nth-child(n){transition-delay:0s}}
+  @media(prefers-reduced-motion:reduce){.pr-head>div,.pr-head img,.pr-steps li{opacity:1;transform:none;transition:none}}
+  /* process boxes: lift and follow the mouse */
+  @media(hover:hover) and (prefers-reduced-motion:no-preference){
+    .pr-steps li{translate:var(--mx,0px) var(--my,0px);transition:opacity .9s ease,transform 1s cubic-bezier(.2,.7,.2,1),translate .25s ease-out,box-shadow .3s,background-color .3s}
+    .pr-steps li:nth-child(n){transition-delay:0s}
+    .pr-steps li:nth-child(3n+2){transition-delay:.15s,.15s,0s,0s,0s}
+    .pr-steps li:nth-child(3n){transition-delay:.3s,.3s,0s,0s,0s}
+    .pr-steps li:hover{translate:var(--mx,0px) calc(var(--my,0px) - 12px);background-color:rgba(255,255,255,.11);box-shadow:0 18px 36px rgba(0,0,0,.45)}
+  }
 </style>
 </head>
 <body>
@@ -782,6 +817,52 @@
         <a href="service.html#business-consultation">Business Consultation</a>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- HOW A PROJECT RUNS -->
+<section class="process" id="process">
+  <div class="pr-inner">
+    <div class="pr-head">
+      <div>
+        <h2>How a Project <span>Runs</span></h2>
+        <p class="pr-lead">One team, from the first measurement to opening day.</p>
+        <p class="pr-intro">Design, fabrication and fit-out under one roof, from initial space planning through installation to project handover.</p>
+      </div>
+      <img src="process-side.webp" alt="Handshake over architectural floor plans" width="1024" height="1024" loading="lazy">
+    </div>
+    <ol class="pr-steps">
+      <li>
+        <small>STEP 01</small>
+        <h3>Consultation</h3>
+        <p>We start with your plan, not a tape measure: what you will sell, how many categories, the space, the budget and your opening date. We tell you honestly what fits and what we would do differently.</p>
+      </li>
+      <li>
+        <small>STEP 02</small>
+        <h3>Site Survey &amp; Layout</h3>
+        <p>We measure the space ourselves and check the floor, shutters, power points and ceiling height. You get a 2D layout showing every aisle, rack run and counter, planned around how customers will move.</p>
+      </li>
+      <li>
+        <small>STEP 03</small>
+        <h3>3D Views &amp; Approval</h3>
+        <p>See your store in full colour before anything is cut. Changes now cost nothing; changes after fabrication cost money, so we take our time here.</p>
+      </li>
+      <li>
+        <small>STEP 04</small>
+        <h3>Fabrication &amp; Sourcing</h3>
+        <p>Racks, counters and steelwork are made at our unit to the approved drawing. Refrigeration, machinery and billing hardware are ordered alongside, so everything reaches site together.</p>
+      </li>
+      <li>
+        <small>STEP 05</small>
+        <h3>Site Work &amp; Installation</h3>
+        <p>Civil and interior work and services come first, then racks are levelled, anchored and set. We work to a dated schedule and update you every week.</p>
+      </li>
+      <li>
+        <small>STEP 06</small>
+        <h3>Handover</h3>
+        <p>We walk the store with you, clear the snag list, hand over drawings and warranties, and show your staff how the fittings and equipment work.</p>
+      </li>
+    </ol>
   </div>
 </section>
 
@@ -1225,7 +1306,7 @@
 </script>
 <script>
 (function(){
-  const dark = [...document.querySelectorAll('.hero, .testimonials, .footer')];
+  const dark = [...document.querySelectorAll('.hero, .process, .testimonials, .footer')];
   const sync = () => {
     const over = dark.some(el => { const r = el.getBoundingClientRect(); return r.top <= 60 && r.bottom > 60; });
     document.body.classList.toggle('on-light', !over);
@@ -1243,6 +1324,36 @@
     if (entries.some(e => e.isIntersecting)) { el.classList.add('in'); obs.disconnect(); }
   }, {threshold:.2}).observe(el);
 })();
+</script>
+<script>
+(function(){
+  const els = [...document.querySelectorAll('.pr-head>div, .pr-head img, .pr-steps li')];
+  if (!('IntersectionObserver' in window)) return els.forEach(el => el.classList.add('in'));
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:.15});
+  // the image starts shifted sideways, so watch its container instead
+  els.forEach(el => { if (el.tagName !== 'IMG') io.observe(el); });
+  const img = document.querySelector('.pr-head img');
+  new IntersectionObserver((entries, obs) => {
+    if (entries[0].isIntersecting) { img.classList.add('in'); obs.disconnect(); }
+  }, {threshold:.15}).observe(img.parentNode);
+})();
+</script>
+<script>
+  /* process boxes drift toward the pointer */
+  document.querySelectorAll('.pr-steps li').forEach(box => {
+    box.addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse') return;
+      const r = box.getBoundingClientRect();
+      box.style.setProperty('--mx', ((e.clientX - r.left) / r.width - .5) * 14 + 'px');
+      box.style.setProperty('--my', ((e.clientY - r.top) / r.height - .5) * 10 + 'px');
+    });
+    box.addEventListener('pointerleave', () => {
+      box.style.removeProperty('--mx');
+      box.style.removeProperty('--my');
+    });
+  });
 </script>
 </body>
 </html>
